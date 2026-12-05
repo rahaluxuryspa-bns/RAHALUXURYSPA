@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" role="img" aria-labelledby="title description">
+  <title id="title">Join the Raha Spa team</title>
+  <desc id="description">A welcoming illustration of a spa therapist with a plant and a careers invitation.</desc>
+  <rect width="900" height="760" rx="28" fill="#E3E5DF"/>
+  <circle cx="690" cy="170" r="115" fill="#A0ABA0" opacity=".34"/>
+  <path d="M75 635c69-169 112-247 153-340m-134 226c-51-48-66-93-52-143 48 22 75 62 77 119m-2-65c-3-69 17-120 64-154 25 58 20 110-12 159m-22-68c-39-55-43-103-17-145 38 38 51 82 40 130" fill="none" stroke="#607568" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/>
+  <path d="M165 635c57-80 104-102 146-77 2 42-32 73-102 93m-38-11c21-99 61-148 120-147 16 48-7 96-70 144" fill="#A0ABA0" stroke="#607568" stroke-linejoin="round" stroke-width="7"/>
+  <path d="M175 637h169" stroke="#232C26" stroke-linecap="round" stroke-width="10"/>
+  <rect x="520" y="115" width="300" height="168" rx="18" fill="#ECEDE7" stroke="#232C26" stroke-opacity=".18" stroke-width="3"/>
+  <text x="670" y="168" fill="#607568" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="4" text-anchor="middle">CAREERS AT RAHA</text>
+  <text x="670" y="211" fill="#232C26" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Join our team</text>
+  <path d="M670 283v70" stroke="#232C26" stroke-linecap="round" stroke-width="4"/>
+  <path d="M670 330c-73 0-127 50-145 127l-38 145h366l-38-145c-18-77-72-127-145-127Z" fill="#607568"/>
+  <path d="M670 322c-54 0-84-39-84-88 0-53 34-88 84-88s84 35 84 88c0 49-30 88-84 88Z" fill="#B7795A"/>
+  <path d="M584 242c-15-69 17-124 86-124 61 0 94 43 90 107-20-20-32-48-37-79-34 40-78 62-139 67Z" fill="#232C26"/>
+  <path d="M612 228c15 12 35 18 58 18 23 0 43-6 58-18" fill="none" stroke="#8E533E" stroke-linecap="round" stroke-width="5"/>
+  <path d="M644 263c17 12 35 12 52 0" fill="none" stroke="#ECEDE7" stroke-linecap="round" stroke-width="5"/>
+  <path d="M624 362c12 33 27 53 46 61 19-8 34-28 46-61l54 44-48 61h-104l-48-61 54-44Z" fill="#ECEDE7"/>
+  <path d="M640 424h60l27 178h-114l27-178Z" fill="#A0ABA0"/>
+  <path d="M670 426v176" stroke="#607568" stroke-width="4"/>
+  <path d="M618 488h104" stroke="#607568" stroke-width="4"/>
+  <path d="M504 635h332" stroke="#232C26" stroke-linecap="round" stroke-width="10"/>
+</svg>
