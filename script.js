@@ -1,3 +1,16 @@
+const navigationLabels = {
+  About: 'Attention',
+  Services: 'Specialization',
+  Location: 'Venue',
+  Contact: 'Direction'
+};
+
+document.querySelectorAll('.nav a').forEach((link) => {
+  if (navigationLabels[link.textContent.trim()]) {
+    link.textContent = navigationLabels[link.textContent.trim()];
+  }
+});
+
 const menuButton = document.querySelector('.menu-button');
 const navigation = document.querySelector('.nav');
 const bookingModal = document.querySelector('#booking-modal');
@@ -222,7 +235,7 @@ promoModal.addEventListener('click', (event) => {
 
 document.querySelector('[data-claim-coupon]').addEventListener('click', () => {
   promoModal.close();
-  bookingForm.querySelector('input[name="coupon"]').value = 'FIRSTRAHA';
+  bookingForm.querySelector('input[name="coupon"]').value = 'RAHA999';
   bookingModal.showModal();
   bookingForm.querySelector('input[name="name"]').focus();
 });
@@ -251,7 +264,7 @@ const profiles = {
     role: 'Wellness Therapist', name: 'Naila',
     intro: 'Naila blends restorative touch with a reassuring approach, helping guests unwind while addressing tired muscles and everyday strain.',
     specialties: ['Aromatherapy', 'Swedish Massage', 'Couples Spa', 'Relaxation Care'],
-    photos: ['Models-photos/Naila.jpeg', 'Models-photos/Naila1.jpeg', 'Models-photos/Naila2.jpeg', 'Models-photos/Naila4.jpeg']
+    photos: ['assets/img/naila-jacuzzi-portrait.jpg', 'Models-photos/Naila1.jpeg', 'Models-photos/Naila2.jpeg', 'Models-photos/Naila4.jpeg']
   },
   dolly: {
     role: 'Relaxation Therapist', name: 'Dolly',
