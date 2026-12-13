@@ -6,7 +6,7 @@ Static website (HTML, CSS, JavaScript). No build step is needed to view it: open
 
 | Path | What it is |
 |---|---|
-| `index.html`, `about.html`, `services.html`, `profiles.html`, `location.html`, `contact.html` | Main pages |
+| `index.html`, `attention.html`, `specialization.html`, `profiles.html`, `venue.html`, `direction.html` | Main pages |
 | `treatments/` | One page per treatment (generated) |
 | `locations/` | One page per Bengaluru area (generated) |
 | `styles.css` | All styles |

@@ -140,7 +140,7 @@ if (profileDirectory) {
             <h3>${t.name}</h3>
             <p>${t.role}</p>
             <ul class="flip-skills">${t.skills.map((s) => `<li>${s}</li>`).join('')}</ul>
-            <a href="contact.html">BOOK</a>
+            <a href="direction.html">BOOK</a>
           </div>
           <div class="flip-pop" aria-hidden="true"><img src="${t.photo}" alt="" loading="lazy"></div>
         </div>
