@@ -91,7 +91,12 @@ const spaNode = {
   name: SPA.name,
   alternateName: ['Raha Spa', 'Raha Luxury Spa', 'ರಹಾ ಸ್ಪಾ'],
   url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/assets/logo/raha-spa-color.png`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/assets/logo/raha-spa-logo-gold.png`,
+    width: 660,
+    height: 220,
+  },
   image: [
     `${SITE_URL}/assets/img/rose-petal-bath-luxury-spa-bengaluru.jpg`,
     `${SITE_URL}/assets/img/jacuzzi-bubble-bath-spa-bengaluru.jpg`,
@@ -106,6 +111,23 @@ const spaNode = {
   geo: SPA.geo,
   hasMap: 'https://www.google.com/maps/search/?api=1&query=SRK+Towers+Bannerghatta+Road+Bilekahalli+Bengaluru',
   openingHoursSpecification: SPA.openingHoursSpecification,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'reservations',
+    telephone: SPA.telephone,
+    email: SPA.email,
+    areaServed: 'IN',
+  },
+  potentialAction: {
+    '@type': 'ReserveAction',
+    name: 'Book a spa visit on WhatsApp',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: SPA.bookingUrl,
+      actionPlatform: ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform'],
+    },
+    result: { '@type': 'Reservation', name: 'Spa appointment at Raha Spa' },
+  },
   areaServed: locationAreas.map((area) => ({ '@type': 'Place', name: `${area.name}, Bengaluru` })),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -266,3 +288,41 @@ Disallow: /tools/
 Sitemap: ${SITE_URL}/sitemap.xml
 `);
 console.log(`sitemap.xml written with ${urls.length} URLs; robots.txt updated.`);
+
+// llms.txt: a plain-text summary for AI assistants (https://llmstxt.org)
+const hours = SPA.openingHoursSpecification[0];
+const fmtTime = (t) => { const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'AM' : 'PM'}`; };
+const pageLabel = { '/': 'Home', '/specialization.html': 'Specialization (full treatment menu)', '/profiles.html': 'Profiles (our therapists)', '/attention.html': 'Attention (about Raha Spa)', '/venue.html': 'Venue (location and nearby areas)', '/direction.html': 'Direction (contact and directions)' };
+write('llms.txt', `# ${SPA.name}
+
+> Raha Spa is a luxury day spa on Bannerghatta Road in Bilekahalli, Bengaluru, near IIM Bangalore. It offers full body massage, Swedish, deep tissue, Thai and Balinese massage, four hands and couples massage, private jacuzzi, body scrubs and foot reflexology, with female therapists. Bookings are by phone or WhatsApp.
+
+## Business details
+
+- Name: ${SPA.name} (also known as Raha Spa, Raha Luxury Spa)
+- Address: ${SPA.addressLine}
+- Phone and WhatsApp: ${SPA.telephone.replace(/-/g, ' ')}
+- Email: ${SPA.email}
+- Opening hours: every day, ${fmtTime(hours.opens)} to ${fmtTime(hours.closes)}
+- Website: ${SITE_URL}/
+- Areas served: ${locationAreas.map((a) => a.name).join(', ')}
+
+## How to book
+
+- WhatsApp: ${SPA.bookingUrl}
+- Call: tel:${SPA.telephone.replace(/-/g, '')}
+- Booking request form: ${SITE_URL}/#booking
+
+## Main pages
+
+${pages.map((p) => `- [${pageLabel[p.path] || p.title}](${SITE_URL}${p.path}): ${p.description}`).join('\n')}
+
+## Treatments
+
+${menuTreatments.map((t) => `- [${t.name}](${SITE_URL}/treatments/${t.slug}.html)${t.duration ? ` (${t.duration})` : ''}: ${t.summary.charAt(0).toUpperCase() + t.summary.slice(1)}.`).join('\n')}
+
+## Optional
+
+${locationAreas.map((a) => `- [Spa near ${a.name}](${SITE_URL}/locations/${a.slug}.html)`).join('\n')}
+`);
+console.log('llms.txt written.');
