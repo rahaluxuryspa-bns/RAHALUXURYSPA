@@ -25,6 +25,7 @@ const isTile = (t) => t.image.startsWith('menu/');
 // Menu photos have their caption at the bottom left: keep that corner in view.
 const imgPos = (t) => t.imagePos || (isTile(t) ? 'left bottom' : '');
 const imgStyle = (t) => (imgPos(t) ? ` style="object-position: ${imgPos(t)}"` : '');
+const priceTag = (t) => (t.price ? `<p class="menu-price"><span>from</span> ${esc(t.price)}</p>` : '');
 const count = (n) => `${n} treatment${n === 1 ? '' : 's'}`;
 
 const groupsFor = (where) => MENU_GROUPS
@@ -37,12 +38,12 @@ function homeCard(t, g) {
   const meta = [t.duration, `${t.pressure} pressure`].filter(Boolean).map((m) => `<span>${esc(m)}</span>`).join('');
   return `        <article class="service-card menu-card tone-${g.tone}${isTile(t) ? ' has-tile' : ''}">
           <div class="card-image"><img loading="lazy" src="assets/img/${t.image}" alt="${esc(t.imageAlt)}"${imgStyle(t)}><span class="card-arrow">↗</span><span class="card-hover-label">Explore this ritual <b>↗</b></span></div>
-          <div class="service-info"><p class="menu-card-cat">${g.num} · ${esc(g.title)}</p><h3><a href="treatments/${t.slug}.html">${esc(t.name)}</a></h3><p>${esc(t.intro[0])}</p><div class="service-meta">${meta}</div><button type="button" class="service-link" data-service="${esc(bookingName(t))}">Book this ritual <b>↗</b></button></div>
+          <div class="service-info"><p class="menu-card-cat">${g.num} · ${esc(g.title)}</p><h3><a href="treatments/${t.slug}.html">${esc(t.name)}</a></h3>${priceTag(t)}<p>${esc(t.intro[0])}</p><div class="service-meta">${meta}</div><button type="button" class="service-link" data-service="${esc(bookingName(t))}">Book this ritual <b>↗</b></button></div>
         </article>`;
 }
 
 function servicesCard(t, label, tone, extraClass = '') {
-  return `        <article class="treatment-card menu-card tone-${tone}${isTile(t) ? ' has-tile' : ''}${extraClass}" data-category="massage"><img loading="lazy" src="assets/img/${t.image}" alt="${esc(t.imageAlt)}"${imgStyle(t)}><div><span>${esc(label)}</span><h3><a href="treatments/${t.slug}.html">${esc(t.name)}</a></h3><p>${esc(t.intro[0])}</p><a href="treatments/${t.slug}.html">View details <b>→</b></a></div></article>`;
+  return `        <article class="treatment-card menu-card tone-${tone}${isTile(t) ? ' has-tile' : ''}${extraClass}" data-category="massage"><img loading="lazy" src="assets/img/${t.image}" alt="${esc(t.imageAlt)}"${imgStyle(t)}><div><span>${esc(label)}</span><h3><a href="treatments/${t.slug}.html">${esc(t.name)}</a></h3>${priceTag(t)}<p>${esc(t.intro[0])}</p><a href="treatments/${t.slug}.html">View details <b>→</b></a></div></article>`;
 }
 
 function replaceRegion(html, name, body, file) {
