@@ -8,7 +8,7 @@ const SITE_URL = 'https://www.rahaspa.in';
 const SPA = {
   name: 'Raha Spa Bengaluru',
   telephone: '+91-7795839777',
-  email: 'rahaluxuryspa@gmail.com',
+  email: 'info@rahaspa.in',
   addressLine: 'Above Vishal Mart, 3rd Floor, No. 448/388, SRK Towers, Bannerghatta Road, Krishnaraju Layout, Amadolbhavi Nagar, Bilekahalli, Bengaluru, Karnataka 560076',
   address: {
     '@type': 'PostalAddress',

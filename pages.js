@@ -211,7 +211,7 @@ if (contactForm) {
       '',
       formData.get('message').toString().trim(),
     ].join('\n');
-    const mailto = `mailto:rahaluxuryspa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    const mailto = `mailto:info@rahaspa.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
     document.querySelector('#contact-status').textContent = 'Your email app should open with this enquiry prepared. Please review and send it to contact Raha Spa.';
     window.location.href = mailto;
   });

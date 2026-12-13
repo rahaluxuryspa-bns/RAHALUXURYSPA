@@ -209,7 +209,7 @@ bookingForm.addEventListener('submit', (event) => {
     `Preferred service: ${service}`,
     `Coupon code: ${coupon || 'None'}`,
   ].join('\n');
-  const mailto = `mailto:rahaluxuryspa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const mailto = `mailto:info@rahaspa.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   bookingStatus.textContent = 'Your email app should open with this request addressed to Raha Spa. Please review and send the email to complete your request.';
   window.location.href = mailto;
 });
