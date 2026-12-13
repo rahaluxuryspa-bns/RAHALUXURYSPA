@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 
-Sitemap: https://www.rahaspa.in/sitemap.xml
+Sitemap: https://rahaluxuryspa-bns.github.io/RAHALUXURYSPA/sitemap.xml

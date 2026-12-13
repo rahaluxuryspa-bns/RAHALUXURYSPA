@@ -3,7 +3,7 @@
 // SITE_URL: change this ONE line when the real domain is ready, then run:
 //   node tools/build-seo.js
 // (that also rebuilds the location pages and the sitemap).
-const SITE_URL = 'https://www.rahaspa.in';
+const SITE_URL = 'https://rahaluxuryspa-bns.github.io/RAHALUXURYSPA';
 
 const SPA = {
   name: 'Raha Spa Bengaluru',
