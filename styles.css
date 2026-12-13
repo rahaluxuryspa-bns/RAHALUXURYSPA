@@ -1614,24 +1614,31 @@ button, .button { font-size: 14px !important; font-weight: 500 !important; }
   .venue-filterbar a { margin-left: 0; }
 }
 
-/* Starting price on menu cards */
+/* Starting price on menu cards: a split pill in the card's own colour */
 .menu-card p.menu-price {
-  display: block; max-width: none; margin: 2px 0 10px; overflow: visible;
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-size: 24px; font-weight: 600; line-height: 1.1; color: #a8771f;
-  -webkit-line-clamp: unset;
+  display: inline-flex !important; align-items: center; gap: 10px; width: fit-content; max-width: none; align-self: flex-start; overflow: visible;
+  margin: 4px 0 12px; padding: 3px 3px 3px 12px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  background: color-mix(in srgb, var(--tone) 7%, #fff);
+  font-family: 'Poppins', sans-serif !important; line-height: 1; -webkit-line-clamp: unset;
 }
 .menu-card p.menu-price span {
-  margin-right: 3px; font-family: 'Poppins', sans-serif !important;
-  font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8a7a62;
+  font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tone);
 }
-.services-directory .menu-card p.menu-price { font-size: 21px; margin-bottom: 8px; }
+.menu-card p.menu-price b {
+  padding: 6px 13px; border-radius: 999px; background: var(--tone); color: #fff;
+  font-size: 14px; font-weight: 600; letter-spacing: .02em;
+}
 .signature-copy p.signature-price {
-  margin: 18px 0 0; font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-size: 34px; font-weight: 600; line-height: 1; color: #f1cf86;
+  display: inline-flex; align-items: center; gap: 12px; width: fit-content; align-self: flex-start; margin: 20px 0 0; padding: 4px 16px 4px 14px;
+  border-radius: 999px; border: 1px solid rgba(241,207,134,.45); background: rgba(255,255,255,.06);
+  font-family: 'Poppins', sans-serif !important; line-height: 1;
 }
 .signature-copy p.signature-price span,
 .signature-copy p.signature-price small {
-  font-family: 'Poppins', sans-serif !important; font-size: 12px; font-weight: 600;
-  letter-spacing: .12em; text-transform: uppercase; color: rgba(248,236,223,.75);
+  font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(248,236,223,.75);
+}
+.signature-copy p.signature-price b {
+  padding: 7px 15px; border-radius: 999px; background: linear-gradient(135deg, #f6dc9a, #d4a94f); color: #3b1d1a;
+  font-size: 16px; font-weight: 700; letter-spacing: .02em;
 }

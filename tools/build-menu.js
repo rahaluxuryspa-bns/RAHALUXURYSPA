@@ -25,7 +25,7 @@ const isTile = (t) => t.image.startsWith('menu/');
 // Menu photos have their caption at the bottom left: keep that corner in view.
 const imgPos = (t) => t.imagePos || (isTile(t) ? 'left bottom' : '');
 const imgStyle = (t) => (imgPos(t) ? ` style="object-position: ${imgPos(t)}"` : '');
-const priceTag = (t) => (t.price ? `<p class="menu-price"><span>from</span> ${esc(t.price)}</p>` : '');
+const priceTag = (t) => (t.price ? `<p class="menu-price"><span>Starting</span><b>${esc(t.price)}</b></p>` : '');
 const count = (n) => `${n} treatment${n === 1 ? '' : 's'}`;
 
 const groupsFor = (where) => MENU_GROUPS
