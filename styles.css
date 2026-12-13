@@ -1642,3 +1642,10 @@ button, .button { font-size: 14px !important; font-weight: 500 !important; }
   padding: 7px 15px; border-radius: 999px; background: linear-gradient(135deg, #f6dc9a, #d4a94f); color: #3b1d1a;
   font-size: 16px; font-weight: 700; letter-spacing: .02em;
 }
+
+/* Portrait photo in "A welcoming space": taller box on phones so the face stays in view */
+@media (max-width: 900px) {
+  .experience-story.experience-story-portrait { grid-template-rows: auto auto !important; }
+  .experience-story-image.experience-portrait { width: 100%; height: auto !important; min-height: 0 !important; aspect-ratio: 4 / 5; }
+  .experience-story-image.experience-portrait img { object-position: center 22% !important; }
+}
