@@ -1630,7 +1630,7 @@ button, .button { font-size: 14px !important; font-weight: 500 !important; }
   font-size: 14px; font-weight: 600; letter-spacing: .02em;
 }
 .signature-copy p.signature-price {
-  display: inline-flex; align-items: center; gap: 12px; width: fit-content; align-self: flex-start; margin: 20px 0 0; padding: 4px 16px 4px 14px;
+  display: inline-flex; align-items: center; gap: 12px; width: fit-content; align-self: flex-start; margin: 4px 0 18px; padding: 4px 16px 4px 14px;
   border-radius: 999px; border: 1px solid rgba(241,207,134,.45); background: rgba(255,255,255,.06);
   font-family: 'Poppins', sans-serif !important; line-height: 1;
 }
