@@ -22,7 +22,7 @@ const treatments = [
     image: 'raha-signature-four-hand-massage-jacuzzi.jpg',
     imageAlt: 'Two Raha Spa therapists giving a synchronised four hand massage beside the candle-lit jacuzzi',
     duration: '90 min',
-    price: '',
+    price: '₹14,999',
     pressure: 'Medium',
     summary: 'our signature ritual: a 60-minute four hand massage by two trained therapists, followed by a 30-minute jacuzzi milk bath, served with fresh fruit',
     intro: [
@@ -77,7 +77,7 @@ const treatments = [
     image: 'thai-herbal-compress-massage-bengaluru.jpg',
     imageAlt: "A Raha Spa therapist giving a traditional Thai massage",
     duration: '',
-    price: '',
+    price: '₹2,499',
     pressure: 'Medium to firm',
     summary: 'a traditional Thai massage without oil, focused on gentle joint movement, stretching and pressure, given by certified therapists',
     intro: [
@@ -107,7 +107,7 @@ const treatments = [
     image: 'swedish-massage-shoulder-strokes.jpg',
     imageAlt: "A Raha Spa therapist giving smooth Swedish massage strokes across a relaxed client's shoulder, beside the jacuzzi",
     duration: '30–60 min',
-    price: '',
+    price: '₹3,499',
     pressure: 'Light to medium',
     summary: 'the widely known European massage style, with long gliding strokes, kneading and light pressure, usually with oil',
     intro: [
@@ -135,7 +135,7 @@ const treatments = [
     image: 'deep-tissue-massage-back-pressure.jpg',
     imageAlt: "A Raha Spa therapist applying firm, slow deep tissue pressure to a client's back",
     duration: '60–90 min',
-    price: '',
+    price: '₹3,499',
     pressure: 'Firm',
     summary: 'a strong-pressure massage designed to work into the deeper muscle layers and ease stubborn knots',
     intro: [
@@ -162,7 +162,7 @@ const treatments = [
     image: 'menu/balinese-massage-raha-spa.jpg',
     imageAlt: "A Balinese massage at Raha Spa with carved panels and frangipani flowers",
     duration: '',
-    price: '',
+    price: '₹2,999',
     pressure: 'Medium to deep',
     summary: 'an exotic massage from Bali combining aromatherapy oils, rhythmic strokes, deep pressure and gentle stretches',
     intro: [
@@ -299,7 +299,7 @@ const treatments = [
     image: 'lomi-lomi-massage-flowing-strokes.jpg',
     imageAlt: "A therapist's hands sweeping in long, flowing strokes across a relaxed client's shoulder",
     duration: '',
-    price: '',
+    price: '₹3,999',
     pressure: 'Light to medium',
     summary: 'a traditional Hawaiian massage with long, continuous, wave-like strokes using the forearms and hands',
     intro: [
@@ -328,7 +328,7 @@ const treatments = [
     image: 'menu/detoxifying-massage-raha-spa.jpg',
     imageAlt: "Herbal compress balls, aloe and cucumber slices prepared for a detoxifying massage",
     duration: '',
-    price: '',
+    price: '₹2,499',
     pressure: 'Gentle to medium',
     summary: 'a refreshing massage with warm herbal compresses, natural oils and gentle, rhythmic lymphatic-style strokes',
     intro: [
@@ -357,7 +357,7 @@ const treatments = [
     image: 'menu/red-wine-massage-raha-spa.jpg',
     imageAlt: "A glass and bottle of red wine with rose petals beside Raha Spa towels for a red wine massage",
     duration: '',
-    price: '',
+    price: '₹4,999',
     pressure: 'Medium',
     summary: 'an indulgent massage using warm grape-seed and red-wine-infused oils for soft, nourished skin',
     intro: [
@@ -386,7 +386,7 @@ const treatments = [
     image: 'trigger-point-massage-pressure-tool.jpg',
     imageAlt: "A therapist applying steady, focused pressure to a knot in the upper back with a wooden massage tool",
     duration: '',
-    price: '',
+    price: '₹2,999',
     pressure: 'Firm',
     summary: 'a focused massage that applies steady pressure to tight knots, or trigger points, to ease aches and stiffness',
     intro: [
@@ -415,7 +415,7 @@ const treatments = [
     image: 'menu/exotic-massage-raha-spa.jpg',
     imageAlt: "Coconut shells, frangipani flowers and warm oil in golden light for an exotic massage",
     duration: '',
-    price: '',
+    price: '₹2,999',
     pressure: 'Light to medium',
     summary: 'a tropical-style massage with warm virgin coconut oil, frangipani and island aromas, with smooth, soothing strokes',
     intro: [
@@ -444,7 +444,7 @@ const treatments = [
     image: 'back-massage-spa-bannerghatta-road.jpg',
     imageAlt: "A therapist giving a firm, focused back massage for sports recovery",
     duration: '',
-    price: '',
+    price: '₹3,499',
     pressure: 'Firm',
     summary: 'a firm, targeted massage with stretching for active people, runners and gym-goers, focused on the muscles you use most',
     intro: [
@@ -475,7 +475,7 @@ const treatments = [
     heroImageAlt: 'Two Raha Spa therapists giving a four hands shoulder massage beside the private jacuzzi',
     imageAlt: "Two Raha Spa therapists working in sync on one client during a four hands massage",
     duration: '',
-    price: '',
+    price: '₹6,999',
     pressure: 'Your choice',
     summary: 'a massage given by two trained therapists working in sync, mirroring each other\'s strokes across the body',
     intro: [
@@ -505,7 +505,7 @@ const treatments = [
     imagePos: 'center top',
     imageAlt: "A couple relaxing in a bubbling jacuzzi with rose petals, candles and Raha Spa towels",
     duration: '',
-    price: '',
+    price: '₹9,999',
     pressure: 'Your choice',
     summary: 'a side-by-side massage for two followed by a private jacuzzi tub bath with candles and rose petals',
     intro: [
@@ -565,7 +565,7 @@ const treatments = [
     image: 'menu/couple-massage-raha-spa.jpg',
     imageAlt: "A man and a woman on side-by-side massage tables with two therapists and rose petals",
     duration: '60–120 min',
-    price: '',
+    price: '₹5,999',
     pressure: 'Your choice',
     summary: 'a shared spa visit for two, with side-by-side massage and an optional private jacuzzi',
     intro: [
@@ -594,7 +594,7 @@ const treatments = [
     image: 'menu/aroma-massage-raha-spa.jpg',
     imageAlt: "An essential oil diffuser with gentle mist, lavender and amber oil bottles for an aroma massage",
     duration: '60–90 min',
-    price: '',
+    price: '₹2,999',
     pressure: 'Gentle',
     summary: 'a gentle massage using aromatic oils, made for deep relaxation',
     intro: [

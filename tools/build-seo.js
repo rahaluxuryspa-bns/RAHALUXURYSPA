@@ -83,7 +83,7 @@ const pages = [
 // Treatment menu on index.html and specialization.html (tools/menu-data.js), then
 // the services listed in structured data, in menu order.
 const { menuTreatments } = require('./build-menu');
-const services = menuTreatments.map((t) => [t.name, t.summary.charAt(0).toUpperCase() + t.summary.slice(1) + '.']);
+const services = menuTreatments.map((t) => [t.name, t.summary.charAt(0).toUpperCase() + t.summary.slice(1) + '.', t.price, t.slug]);
 
 const spaNode = {
   '@type': 'DaySpa',
@@ -132,9 +132,10 @@ const spaNode = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Spa & massage services',
-    itemListElement: services.map(([name, description]) => ({
+    itemListElement: services.map(([name, description, price, slug]) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name, description },
+      itemOffered: { '@type': 'Service', name, description, url: `${SITE_URL}/treatments/${slug}.html` },
+      ...(price ? { price: price.replace(/[^\d.]/g, ''), priceCurrency: 'INR' } : {}),
     })),
   },
 };
@@ -319,7 +320,7 @@ ${pages.map((p) => `- [${pageLabel[p.path] || p.title}](${SITE_URL}${p.path}): $
 
 ## Treatments
 
-${menuTreatments.map((t) => `- [${t.name}](${SITE_URL}/treatments/${t.slug}.html)${t.duration ? ` (${t.duration})` : ''}: ${t.summary.charAt(0).toUpperCase() + t.summary.slice(1)}.`).join('\n')}
+${menuTreatments.map((t) => `- [${t.name}](${SITE_URL}/treatments/${t.slug}.html)${[t.price && `from ${t.price}`, t.duration].filter(Boolean).length ? ` (${[t.price && `from ${t.price}`, t.duration].filter(Boolean).join(', ')})` : ''}: ${t.summary.charAt(0).toUpperCase() + t.summary.slice(1)}.`).join('\n')}
 
 ## Optional
 
