@@ -248,6 +248,126 @@ const profileIntro = document.querySelector('#profile-intro');
 const profileSpecialties = document.querySelector('#profile-specialties');
 
 const profiles = {
+  saloni: {
+    role: 'Senior Therapist', name: 'Saloni',
+    intro: 'Saloni provides attentive, well-balanced treatments with a calm approach and a focus on comfort.',
+    specialties: ['Four Hands Massage', 'Swedish Massage', 'Aromatherapy', 'Relaxation Care'],
+    photos: [
+      'Models-photos/Saloni/WhatsApp Image 2026-12-13 at 12.14.25 PM (2).jpeg',
+      'Models-photos/Saloni/WhatsApp Image 2026-12-13 at 12.14.24 PM (2).jpeg',
+      'Models-photos/Saloni/WhatsApp Image 2026-12-13 at 12.14.25 PM (1).jpeg',
+      'Models-photos/Saloni/WhatsApp Image 2026-12-13 at 12.14.24 PM (1).jpeg',
+      'Models-photos/Saloni/WhatsApp Image 2026-12-13 at 12.14.23 PM.jpeg',
+      'Models-photos/Saloni/WhatsApp Image 2026-12-13 at 12.14.22 PM (3).jpeg',
+      'Models-photos/Saloni/WhatsApp Image 2026-12-13 at 12.14.22 PM.jpeg',
+      'Models-photos/Saloni/WhatsApp Image 2026-12-13 at 12.14.23 PM (1).jpeg',
+      'Models-photos/Saloni/WhatsApp Image 2026-12-13 at 12.14.23 PM (2).jpeg',
+      'Models-photos/Saloni/WhatsApp Image 2026-12-13 at 12.14.24 PM.jpeg',
+      'Models-photos/Saloni/WhatsApp Image 2026-12-13 at 12.14.25 PM.jpeg'
+    ]
+  },
+  sneha: {
+    role: 'Massage Specialist', name: 'Sneha',
+    intro: 'Sneha uses fluid, restorative techniques to ease tension and create a deeply relaxing session.',
+    specialties: ['Balinese Massage', 'Lomi Lomi Massage', 'Exotic Massage', 'Stress Relief'],
+    photos: [
+      'Models-photos/Sneha/WhatsApp Image 2026-12-13 at 12.14.25 PM (3).jpeg',
+      'Models-photos/Sneha/WhatsApp Image 2026-12-13 at 12.14.26 PM.jpeg',
+      'Models-photos/Sneha/WhatsApp Image 2026-12-13 at 12.14.27 PM.jpeg',
+      'Models-photos/Sneha/WhatsApp Image 2026-12-13 at 12.14.28 PM.jpeg',
+      'Models-photos/Sneha/WhatsApp Image 2026-12-13 at 12.14.29 PM.jpeg',
+      'Models-photos/Sneha/WhatsApp Image 2026-12-13 at 12.14.31 PM.jpeg',
+      'Models-photos/Sneha/WhatsApp Image 2026-12-13 at 12.14.32 PM.jpeg'
+    ]
+  },
+  dolly: {
+    role: 'Signature Therapist', name: 'Dolly',
+    intro: 'Dolly offers thoughtful, reassuring bodywork with an unhurried approach to relaxation.',
+    specialties: ['Raha Signature', 'Couple Massage', 'Red Wine Massage', 'Jacuzzi Ritual'],
+    photos: [
+      'Models-photos/Dolly/Suchi.jpeg',
+      'Models-photos/Dolly/Suchi1.jpeg',
+      'Models-photos/Dolly/Swathi.jpeg',
+      'Models-photos/Dolly/Swathi1.jpeg',
+      'Models-photos/Dolly/Swathi12.jpeg'
+    ]
+  },
+  kavya: {
+    role: 'Body Care Therapist', name: 'Kavya',
+    intro: 'Kavya focuses on rejuvenating body care, gentle pressure and personalised comfort.',
+    specialties: ['Full Body Scrub', 'Detox Massage', 'Aromatherapy', 'Body Rituals'],
+    photos: [
+      'Models-photos/Kavya/WhatsApp Image 2026-12-13 at 12.14.33 PM (1).jpeg',
+      'Models-photos/Kavya/WhatsApp Image 2026-12-13 at 12.14.33 PM.jpeg',
+      'Models-photos/Kavya/WhatsApp Image 2026-12-13 at 12.14.34 PM.jpeg',
+      'Models-photos/Kavya/WhatsApp Image 2026-12-13 at 12.14.36 PM.jpeg',
+      'Models-photos/Kavya/WhatsApp Image 2026-12-13 at 12.14.38 PM.jpeg'
+    ]
+  },
+  lilly: {
+    role: 'Relaxation Therapist', name: 'Lilly',
+    intro: 'Lilly offers soothing, unhurried care designed to help guests settle into complete relaxation.',
+    specialties: ['Relaxation Massage', 'Aromatherapy', 'Swedish Massage', 'Stress Recovery'],
+    photos: [
+      'Models-photos/lilly/WhatsApp Image 2026-12-13 at 12.14.21 PM (1).jpeg',
+      'Models-photos/lilly/WhatsApp Image 2026-12-13 at 12.14.21 PM (2).jpeg',
+      'Models-photos/lilly/WhatsApp Image 2026-12-13 at 12.14.21 PM.jpeg',
+      'Models-photos/lilly/WhatsApp Image 2026-12-13 at 12.14.22 PM (1).jpeg',
+      'Models-photos/lilly/WhatsApp Image 2026-12-13 at 12.14.22 PM (2).jpeg'
+    ]
+  },
+  naila: {
+    role: 'Spa Ritual Therapist', name: 'Naila',
+    intro: 'Naila blends restorative touch with a reassuring approach for jacuzzi and body ritual experiences.',
+    specialties: ['Jacuzzi Ritual', 'Couple Massage', 'Body Scrub', 'Relaxation Care'],
+    photos: [
+      'Models-photos/Naila/Naila.jpeg',
+      'Models-photos/Naila/Naila1.jpeg',
+      'Models-photos/Naila/Naila2.jpeg',
+      'Models-photos/Naila/Naila4.jpeg'
+    ]
+  },
+  neha: {
+    role: 'Massage Therapist', name: 'Neha',
+    intro: 'Neha combines careful technique with focused pressure to support tired muscles and everyday recovery.',
+    specialties: ['Deep Tissue', 'Trigger Point', 'Sports Massage', 'Muscle Relief'],
+    photos: [
+      'Models-photos/Neha/WhatsApp Image 2026-12-13 at 12.14.35 PM (1).jpeg',
+      'Models-photos/Neha/WhatsApp Image 2026-12-13 at 12.14.35 PM (2).jpeg',
+      'Models-photos/Neha/WhatsApp Image 2026-12-13 at 12.14.35 PM.jpeg',
+      'Models-photos/Neha/WhatsApp Image 2026-12-13 at 12.14.36 PM (1).jpeg'
+    ]
+  },
+  sapna: {
+    role: 'Wellness Therapist', name: 'Sapna',
+    intro: 'Sapna brings a warm, reassuring approach to full-body wellness and relaxation rituals.',
+    specialties: ['Full Body Massage', 'Aromatherapy', 'Relaxation Therapy', 'Wellness Care'],
+    photos: [
+      'Models-photos/Sapna/WhatsApp Image 2026-12-13 at 12.14.33 PM (2).jpeg',
+      'Models-photos/Sapna/WhatsApp Image 2026-12-13 at 12.14.34 PM (1).jpeg',
+      'Models-photos/Sapna/WhatsApp Image 2026-12-13 at 12.14.34 PM (2).jpeg',
+      'Models-photos/Sapna/WhatsApp Image 2026-12-13 at 12.14.34 PM (3).jpeg'
+    ]
+  },
+  'pooja-singh': {
+    role: 'Spa Therapist', name: 'Pooja Singh',
+    intro: 'Pooja Singh provides attentive spa care with soothing touch and a focus on comfort.',
+    specialties: ['Exotic Massage', 'Balinese Massage', 'Red Wine Massage', 'Spa Rituals'],
+    photos: [
+      'Models-photos/Pooja Singh/WhatsApp Image 2026-12-13 at 12.14.37 PM (1).jpeg',
+      'Models-photos/Pooja Singh/WhatsApp Image 2026-12-13 at 12.14.37 PM (2).jpeg',
+      'Models-photos/Pooja Singh/WhatsApp Image 2026-12-13 at 12.14.37 PM.jpeg'
+    ]
+  },
+  shruthi: {
+    role: 'Massage Therapist', name: 'Shruthi',
+    intro: 'Shruthi offers thoughtful full-body care and relaxing techniques tailored to each guest.',
+    specialties: ['Thai Massage', 'Full Body Massage', 'Foot Reflexology', 'Relaxation'],
+    photos: [
+      'Models-photos/shruthi/Dolly.jpeg',
+      'Models-photos/shruthi/Sweety.jpeg'
+    ]
+  },
   swathi: {
     role: 'Senior Therapist', name: 'Swathi',
     intro: 'Swathi creates a calm, attentive experience with thoughtful pressure, clear communication and a focus on long-lasting muscle relief.',

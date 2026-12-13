@@ -8,6 +8,7 @@
 //    <!-- seo:start --> and <!-- seo:end -->
 //  - rebuilds the 25 neighbourhood pages in /locations
 //  - rebuilds the treatment pages in /treatments (content: tools/treatments-data.js)
+//  - rebuilds the treatment menu on the home and services pages (tools/menu-data.js)
 //  - lazy-loads images below the first section of each page
 //  - writes sitemap.xml and robots.txt
 //
@@ -58,7 +59,7 @@ const pages = [
     path: '/location.html',
     title: 'Spa near IIM Bangalore & Bannerghatta Road | Raha Spa Location',
     description: 'Find Raha Spa at SRK Towers, above Vishal Mart, Bannerghatta Road, Bilekahalli, Bengaluru 560076. Directions from JP Nagar, BTM, HSR, Koramangala and 20+ areas.',
-    image: 'luxury-spa-room-interior.jpg',
+    image: 'raha-spa-reception-bannerghatta-road.jpg',
     breadcrumb: 'Location',
   },
   {
@@ -79,8 +80,10 @@ const pages = [
   },
 ];
 
-// Services listed in structured data: the spa's menu, from tools/treatments-data.js
-const services = require('./treatments-data').treatments.slice(0, 10).map((t) => [t.name, t.summary.charAt(0).toUpperCase() + t.summary.slice(1) + '.']);
+// Treatment menu on index.html and services.html (tools/menu-data.js), then
+// the services listed in structured data, in menu order.
+const { menuTreatments } = require('./build-menu');
+const services = menuTreatments.map((t) => [t.name, t.summary.charAt(0).toUpperCase() + t.summary.slice(1) + '.']);
 
 const spaNode = {
   '@type': 'DaySpa',
