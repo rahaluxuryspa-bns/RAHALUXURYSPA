@@ -66,7 +66,7 @@ function page(t) {
         '@id': `${url}#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Treatments', item: `${SITE_URL}/services.html` },
+          { '@type': 'ListItem', position: 2, name: 'Treatments', item: `${SITE_URL}/specialization.html` },
           { '@type': 'ListItem', position: 3, name: t.h1, item: url },
         ],
       },
@@ -116,13 +116,13 @@ ${JSON.stringify(jsonLd, null, 2)}
   <header class="header">
     <a class="brand" href="../index.html" aria-label="Raha Spa home"><img class="brand-logo" src="../assets/logo/raha-spa-logo-gold.png" alt="Raha Spa – Luxury Wellness Spa" width="660" height="220"></a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span class="sr-only">Open menu</span></button>
-    <nav class="nav" id="main-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../services.html" aria-current="page">Services</a><a href="../profiles.html">Profiles</a><a href="../about.html">About</a><a href="../location.html">Location</a><a href="../contact.html">Contact</a></nav>
+    <nav class="nav" id="main-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../specialization.html" aria-current="page">Services</a><a href="../profiles.html">Profiles</a><a href="../attention.html">About</a><a href="../venue.html">Location</a><a href="../direction.html">Contact</a></nav>
   </header>
   <main>
     <section class="tx-hero">
       <div class="tx-hero-media">${t.heroImage ? `<img src="../assets/img/${t.heroImage}" alt="${esc(t.heroImageAlt || t.imageAlt)}" fetchpriority="high">` : `<img src="../assets/img/${t.image}" alt="${esc(t.imageAlt)}"${imgStyle(t)} fetchpriority="high">`}</div>
       <div class="tx-hero-copy">
-        <nav class="tx-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../services.html">Treatments</a><span aria-hidden="true">/</span><span aria-current="page">${esc(t.h1)}</span></nav>
+        <nav class="tx-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../specialization.html">Treatments</a><span aria-hidden="true">/</span><span aria-current="page">${esc(t.h1)}</span></nav>
         <h1>${esc(t.h1)}</h1>
         <p class="tx-tagline">${esc(t.tagline)}</p>
         <div class="tx-actions">
@@ -136,7 +136,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <div><dt>Session length</dt><dd>${esc(durationText)}</dd></div>
       <div><dt>Starting price</dt><dd>${esc(priceText)}</dd></div>
       <div><dt>Pressure</dt><dd>${esc(t.pressure)}</dd></div>
-      <div><dt>Find us</dt><dd><a href="../location.html">Bilekahalli, Bannerghatta Rd</a></dd></div>
+      <div><dt>Find us</dt><dd><a href="../venue.html">Bilekahalli, Bannerghatta Rd</a></dd></div>
     </dl>
     <div class="tx-body">
       <p class="tx-quick"><strong>Quick answer.</strong> ${esc(quickAnswer)}</p>
@@ -179,7 +179,7 @@ ${related.map((r) => `          <a href="${r.slug}.html"><img src="../assets/img
     </div>
     <section class="page-cta"><p class="eyebrow">Open daily · 10 AM – 11 PM</p><h2>Ready to book your ${esc(t.name.toLowerCase())}?</h2><a class="button button-light" href="tel:+917795839777">Call 77958 39777</a></section>
   </main>
-  <footer class="page-footer"><div><a class="brand footer-brand" href="../index.html" aria-label="Raha Spa home"><img class="brand-logo" src="../assets/logo/raha-spa-logo-gold.png" alt="Raha Spa – Luxury Wellness Spa" width="660" height="220"></a><address>Above Vishal Mart, 3rd Floor, No. 448/388, SRK Towers,<br>Bannerghatta Road, Bilekahalli, Bengaluru 560076</address><a href="tel:+917795839777">77958 39777</a><a href="mailto:info@rahaspa.in">info@rahaspa.in</a></div><div><h2>Treatments</h2>${treatments.slice(0, 6).map((x) => `<a href="${x.slug}.html">${esc(x.name)}</a>`).join('')}</div><div class="page-footer-bottom"><span>© 2026 Raha Spa Bengaluru</span><a href="../services.html">All treatments</a><a href="../index.html">Return to home</a></div></footer>
+  <footer class="page-footer"><div><a class="brand footer-brand" href="../index.html" aria-label="Raha Spa home"><img class="brand-logo" src="../assets/logo/raha-spa-logo-gold.png" alt="Raha Spa – Luxury Wellness Spa" width="660" height="220"></a><address>Above Vishal Mart, 3rd Floor, No. 448/388, SRK Towers,<br>Bannerghatta Road, Bilekahalli, Bengaluru 560076</address><a href="tel:+917795839777">77958 39777</a><a href="mailto:info@rahaspa.in">info@rahaspa.in</a></div><div><h2>Treatments</h2>${treatments.slice(0, 6).map((x) => `<a href="${x.slug}.html">${esc(x.name)}</a>`).join('')}</div><div class="page-footer-bottom"><span>© 2026 Raha Spa Bengaluru</span><a href="../specialization.html">All treatments</a><a href="../index.html">Return to home</a></div></footer>
   <script src="../pages.js"></script>
 </body>
 </html>

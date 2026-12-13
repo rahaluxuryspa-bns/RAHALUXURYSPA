@@ -57,7 +57,7 @@ function page(area) {
         '@id': `${url}#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Locations', item: `${SITE_URL}/location.html` },
+          { '@type': 'ListItem', position: 2, name: 'Locations', item: `${SITE_URL}/venue.html` },
           { '@type': 'ListItem', position: 3, name: `Spa near ${area.name}`, item: url },
         ],
       },
@@ -119,7 +119,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <header class="header">
     <a class="brand" href="../index.html" aria-label="Raha Spa home"><img class="brand-logo" src="../assets/logo/raha-spa-logo-gold.png" alt="Raha Spa – Luxury Wellness Spa" width="660" height="220"></a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span class="sr-only">Open menu</span></button>
-    <nav class="nav" id="main-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../services.html">Services</a><a href="../profiles.html">Profiles</a><a href="../about.html">About</a><a href="../location.html" aria-current="page">Location</a><a href="../contact.html">Contact</a></nav>
+    <nav class="nav" id="main-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../specialization.html">Services</a><a href="../profiles.html">Profiles</a><a href="../attention.html">About</a><a href="../venue.html" aria-current="page">Location</a><a href="../direction.html">Contact</a></nav>
   </header>
   <main id="location-area-page">
     <section class="page-hero area-page-hero">
@@ -131,7 +131,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <p>Massage, foot rituals, jacuzzi and couples spa at our Bilekahalli spa on Bannerghatta Road, near IIM Bangalore.</p>
       </div>
     </section>
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">›</span><a href="../location.html">Locations</a><span aria-hidden="true">›</span><span aria-current="page">Spa near ${esc(area.name)}</span></nav>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">›</span><a href="../venue.html">Locations</a><span aria-hidden="true">›</span><span aria-current="page">Spa near ${esc(area.name)}</span></nav>
     <section class="page-section area-page-content">
       <div class="area-story">
         <div>
@@ -151,7 +151,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <div class="area-services">
         <p class="eyebrow dark">At Raha Spa</p>
         <h2>Spa treatments for guests from ${esc(area.name)}.</h2>
-        <div><a href="../services.html">Massage &amp; body care <span>Explore services ↗</span></a><a href="../treatments/foot-reflexology-bangalore.html">Foot massage <span>Explore services ↗</span></a><a href="../treatments/jacuzzi-spa-bangalore.html">Jacuzzi &amp; warm bath <span>Explore services ↗</span></a><a href="../treatments/couples-spa-bangalore.html">Couples spa <span>Explore services ↗</span></a></div>
+        <div><a href="../specialization.html">Massage &amp; body care <span>Explore services ↗</span></a><a href="../treatments/foot-reflexology-bangalore.html">Foot massage <span>Explore services ↗</span></a><a href="../treatments/jacuzzi-spa-bangalore.html">Jacuzzi &amp; warm bath <span>Explore services ↗</span></a><a href="../treatments/couples-spa-bangalore.html">Couples spa <span>Explore services ↗</span></a></div>
         <p>Experiences and availability may vary. Contact us to confirm the current menu and timings.</p>
       </div>
     </section>
@@ -165,12 +165,12 @@ ${faqs.map(([q, a]) => `        <details><summary>${esc(q)}</summary><p>${esc(a)
       <div class="page-section-heading"><p class="eyebrow dark">Also nearby</p><h2>Other areas we welcome guests from.</h2></div>
       <div class="area-related-links">
 ${related.map((other) => `        <a href="${other.slug}.html">Spa near ${esc(other.name)}</a>`).join('\n')}
-        <a href="../location.html">All locations →</a>
+        <a href="../venue.html">All locations →</a>
       </div>
     </section>
-    <section class="page-cta"><p class="eyebrow">One spa · Bilekahalli</p><h2>Ready to plan your Raha Spa visit?</h2><a class="button button-light" href="../contact.html">Contact Raha Spa</a></section>
+    <section class="page-cta"><p class="eyebrow">One spa · Bilekahalli</p><h2>Ready to plan your Raha Spa visit?</h2><a class="button button-light" href="../direction.html">Contact Raha Spa</a></section>
   </main>
-  <footer class="page-footer"><div><a class="brand footer-brand" href="../index.html" aria-label="Raha Spa home"><img class="brand-logo" src="../assets/logo/raha-spa-logo-gold.png" alt="Raha Spa – Luxury Wellness Spa" width="660" height="220"></a><address>Above Vishal Mart, 3rd Floor, No. 448/388, SRK Towers,<br>Bannerghatta Road, Bilekahalli, Bengaluru 560076</address><a href="tel:+917795839777">77958 39777</a><a href="mailto:info@rahaspa.in">info@rahaspa.in</a></div><div><h2>Explore Raha</h2><a href="../about.html">About the spa</a><a href="../profiles.html">Therapist profiles</a><a href="../services.html">Spa services</a><a href="../location.html">All locations</a><a href="../contact.html">Contact us</a></div><div class="page-footer-bottom"><span>© 2026 Raha Spa Bengaluru</span><a href="../location.html">All neighbourhood guides</a><a href="../index.html">Return to home</a></div></footer>
+  <footer class="page-footer"><div><a class="brand footer-brand" href="../index.html" aria-label="Raha Spa home"><img class="brand-logo" src="../assets/logo/raha-spa-logo-gold.png" alt="Raha Spa – Luxury Wellness Spa" width="660" height="220"></a><address>Above Vishal Mart, 3rd Floor, No. 448/388, SRK Towers,<br>Bannerghatta Road, Bilekahalli, Bengaluru 560076</address><a href="tel:+917795839777">77958 39777</a><a href="mailto:info@rahaspa.in">info@rahaspa.in</a></div><div><h2>Explore Raha</h2><a href="../attention.html">About the spa</a><a href="../profiles.html">Therapist profiles</a><a href="../specialization.html">Spa services</a><a href="../venue.html">All locations</a><a href="../direction.html">Contact us</a></div><div class="page-footer-bottom"><span>© 2026 Raha Spa Bengaluru</span><a href="../venue.html">All neighbourhood guides</a><a href="../index.html">Return to home</a></div></footer>
   <script src="../pages.js"></script>
 </body>
 </html>

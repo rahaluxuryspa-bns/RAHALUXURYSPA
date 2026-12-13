@@ -1,4 +1,4 @@
-// Writes the treatment menu into index.html and services.html from
+// Writes the treatment menu into index.html and specialization.html from
 // tools/menu-data.js + tools/treatments-data.js. Run via:  node tools/build-seo.js
 //
 // Generated regions sit between marker comments, e.g.
@@ -68,10 +68,10 @@ const sigBlock = [
   '        <div class="menu-group-heading tone-gold"><span class="menu-group-num">★</span><h3>RAHA Signature</h3><span class="menu-group-count">Only at Raha</span></div>',
   servicesCard(sig, 'RAHA SIGNATURE', 'rose', ' signature-wide'),
 ].join('\n');
-let services = fs.readFileSync(path.join(root, 'services.html'), 'utf8');
-services = replaceRegion(services, 'menu:services', [sigBlock, ...serviceGroups.map((g) => [heading(g), ...g.items.map((t) => servicesCard(t, `${g.num} · ${g.title.toUpperCase()}`, g.tone))].join('\n'))].join('\n'), 'services.html');
+let services = fs.readFileSync(path.join(root, 'specialization.html'), 'utf8');
+services = replaceRegion(services, 'menu:services', [sigBlock, ...serviceGroups.map((g) => [heading(g), ...g.items.map((t) => servicesCard(t, `${g.num} · ${g.title.toUpperCase()}`, g.tone))].join('\n'))].join('\n'), 'specialization.html');
 services = services.replace(/(<div><strong>)\d+(<\/strong><span>Spa treatments<\/span>)/, `$1${allGrouped.length}$2`);
-fs.writeFileSync(path.join(root, 'services.html'), services);
+fs.writeFileSync(path.join(root, 'specialization.html'), services);
 
 console.log(`Menu built: ${homeItems.length} treatments on the home page, ${allGrouped.length} on the services page.`);
 

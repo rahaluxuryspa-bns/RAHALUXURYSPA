@@ -39,32 +39,32 @@ const pages = [
     breadcrumb: null,
   },
   {
-    file: 'about.html',
-    path: '/about.html',
+    file: 'attention.html',
+    path: '/attention.html',
     title: 'About Raha Spa | Luxury Wellness Spa in Bilekahalli, Bengaluru',
     description: 'Discover Raha Spa Bengaluru: a calm wellness retreat on Bannerghatta Road, Bilekahalli, for thoughtful massage, private jacuzzi rituals and time to unwind.',
     image: 'aromatherapy-candles-towels-spa.jpg',
     breadcrumb: 'About',
   },
   {
-    file: 'services.html',
-    path: '/services.html',
+    file: 'specialization.html',
+    path: '/specialization.html',
     title: 'Massage & Spa Services in Bengaluru | Jacuzzi, Couples Spa | Raha Spa',
     description: 'Swedish, deep tissue, aromatherapy and full body massage, foot reflexology, jacuzzi bath and couples spa at Raha Spa, Bilekahalli, Bengaluru. Call 77958 39777.',
     image: 'thai-herbal-compress-massage-bengaluru.jpg',
     breadcrumb: 'Services',
   },
   {
-    file: 'location.html',
-    path: '/location.html',
+    file: 'venue.html',
+    path: '/venue.html',
     title: 'Spa near IIM Bangalore & Bannerghatta Road | Raha Spa Location',
     description: 'Find Raha Spa at SRK Towers, above Vishal Mart, Bannerghatta Road, Bilekahalli, Bengaluru 560076. Directions from JP Nagar, BTM, HSR, Koramangala and 20+ areas.',
     image: 'raha-spa-reception-bannerghatta-road.jpg',
     breadcrumb: 'Location',
   },
   {
-    file: 'contact.html',
-    path: '/contact.html',
+    file: 'direction.html',
+    path: '/direction.html',
     title: 'Book a Spa Appointment in Bengaluru | Contact Raha Spa',
     description: 'Book a massage or jacuzzi spa visit at Raha Spa, Bilekahalli, Bengaluru. Call or WhatsApp 77958 39777, or send an enquiry. Open daily 10 AM–11 PM.',
     image: 'jacuzzi-bubble-bath-spa-bengaluru.jpg',
@@ -80,7 +80,7 @@ const pages = [
   },
 ];
 
-// Treatment menu on index.html and services.html (tools/menu-data.js), then
+// Treatment menu on index.html and specialization.html (tools/menu-data.js), then
 // the services listed in structured data, in menu order.
 const { menuTreatments } = require('./build-menu');
 const services = menuTreatments.map((t) => [t.name, t.summary.charAt(0).toUpperCase() + t.summary.slice(1) + '.']);
@@ -170,7 +170,7 @@ function seoBlock(page, html) {
       ],
     });
   }
-  if (page.file === 'services.html') {
+  if (page.file === 'specialization.html') {
     graph.push({
       '@type': 'ItemList',
       name: 'Spa & massage services at Raha Spa Bengaluru',
