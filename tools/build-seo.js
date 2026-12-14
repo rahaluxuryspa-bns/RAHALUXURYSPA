@@ -33,8 +33,8 @@ const pages = [
   {
     file: 'index.html',
     path: '/',
-    title: 'Raha Spa Bengaluru | Luxury Spa, Massage & Jacuzzi',
-    description: 'Luxury spa near IIM Bangalore, Bannerghatta Road. Massage, private jacuzzi, couples spa and foot rituals in Bilekahalli, Bengaluru. Open daily 10 AM–11 PM.',
+    title: 'Luxury Massage Spa Centers in Bannerghatta Road, Bangalore',
+    description: 'Top luxury spa center near me, Bannerghatta Road, IIMB. Private jacuzzi, female to male massage spa near me, Bangalore. Bookings: 77958 39777.',
     image: 'rose-petal-bath-luxury-spa-bengaluru.jpg',
     breadcrumb: null,
   },
