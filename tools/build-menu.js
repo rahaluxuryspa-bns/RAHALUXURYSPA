@@ -12,7 +12,7 @@ const { SIGNATURE, MENU_GROUPS } = require('./menu-data');
 
 const root = path.join(__dirname, '..');
 const esc = (value) => String(value)
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  .replace(/&(?!\s)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const bySlug = Object.fromEntries(treatments.map((t) => [t.slug, t]));
 const get = (slug) => {
   if (!bySlug[slug]) throw new Error(`tools/menu-data.js: unknown treatment slug "${slug}"`);
@@ -35,6 +35,8 @@ const groupsFor = (where) => MENU_GROUPS
 const heading = (g) => `        <div class="menu-group-heading tone-${g.tone}"><span class="menu-group-num">${g.num}</span><h3>${esc(g.title)}</h3><span class="menu-group-count">${count(g.items.length)}</span></div>`;
 
 function homeCard(t, g) {
+  // Home page cards use the keyword alt text (homeAlt) when one is set
+  t = { ...t, imageAlt: t.homeAlt || t.imageAlt };
   const meta = [t.duration, `${t.pressure} pressure`].filter(Boolean).map((m) => `<span>${esc(m)}</span>`).join('');
   return `        <article class="service-card menu-card tone-${g.tone}${isTile(t) ? ' has-tile' : ''}">
           <div class="card-image"><img loading="lazy" src="assets/img/${t.image}" alt="${esc(t.imageAlt)}"${imgStyle(t)}><span class="card-arrow">↗</span><span class="card-hover-label">Explore this ritual <b>↗</b></span></div>

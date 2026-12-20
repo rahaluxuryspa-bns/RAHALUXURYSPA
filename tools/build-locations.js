@@ -7,16 +7,14 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { SITE_URL, SPA } = require('./site-config');
+const { SITE_URL, SPA, keywordsFor } = require('./site-config');
 
 const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(__dirname, 'location-areas.js'), 'utf8');
 const locationAreas = vm.runInNewContext(`${source}\nlocationAreas;`);
-// Raha Spa's own About text and treatment menu, the same on every area page.
-const ownerContent = fs.readFileSync(path.join(__dirname, 'location-owner-content.html'), 'utf8');
 
 const esc = (value) => String(value)
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  .replace(/&(?!\s)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const groupLabel = { Nearby: 'Nearby', 'South Bengaluru': 'South Bengaluru', 'Premium neighbourhoods': 'Premium neighbourhood' };
 
@@ -26,6 +24,7 @@ function page(area) {
   const url = `${SITE_URL}/locations/${area.slug}.html`;
   const title = `Spa & Massage near ${area.name}, Bengaluru | Raha Spa`;
   const description = `Spa near ${area.name}, Bengaluru? Raha Spa offers massage, jacuzzi, foot rituals & couples spa at SRK Towers, Bannerghatta Road, Bilekahalli. Open daily 10 AM–11 PM.`;
+  const keywords = keywordsFor(area.name, area.nearby);
   const heroImage = area.group === 'Nearby' ? 'aromatherapy-candles-towels-spa.jpg' : 'jacuzzi-bubble-bath-spa-bengaluru.jpg';
   const directions = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${area.name}, Bengaluru`)}&destination=${encodeURIComponent('SRK Towers, Bannerghatta Road, Bilekahalli, Bengaluru, near IIM Bangalore')}`;
 
@@ -34,11 +33,13 @@ function page(area) {
     .slice(0, 6);
 
   const faqs = [
-    [`Is there a Raha Spa branch in ${area.name}?`, `Raha Spa has one Bengaluru location: ${SPA.addressLine}. Guests from ${area.name} visit us there.`],
-    [`What are Raha Spa's opening hours?`, 'We are open every day from 10:00 AM to 11:00 PM. Please call ahead to confirm therapist availability.'],
-    [`How do I book a spa appointment from ${area.name}?`, 'Call or WhatsApp us on 77958 39777, or send an enquiry through our contact page. Our team will confirm your time.'],
-    ['Which spa treatments can I ask about?', 'Massage and body care, foot rituals, jacuzzi and warm-bath experiences, and couples spa. Ask us to confirm the current menu.'],
+    [`How far is Raha Spa from ${area.name}?`, area.km === 'right here' || area.km === 'on the same road'
+      ? `Raha Spa is ${area.km}: SRK Towers, above Vishal Mart, Bilekahalli. Nearby landmarks include ${area.landmarks}.`
+      : `Raha Spa in Bilekahalli is ${area.km} by road from ${area.name}. Along the way you will pass ${area.landmarks}.`],
+    [`What is the best route from ${area.name}?`, area.route],
+    [`Which treatment suits guests from ${area.name}?`, `For guests coming from ${area.name}, we suggest ${area.suits.map((s) => `${s.label}, ${s.why}`).join('; or ')}.`],
   ];
+  const isLocal = area.km === 'right here' || area.km === 'on the same road';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -91,6 +92,7 @@ function page(area) {
   <meta name="theme-color" content="#232C26">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  <meta name="keywords" content="${esc(keywords)}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="${url}">
   <meta name="geo.region" content="IN-KA">
@@ -115,7 +117,6 @@ ${JSON.stringify(jsonLd, null, 2)}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=20261213f">
-  <link rel="stylesheet" href="../area-own-content.css">
 </head>
 <body class="content-page location-detail-page" data-area="${area.slug}">
   <div class="topbar"><p>Open daily: 10:00 AM – 11:00 PM</p><div><a href="tel:+917795839777">77958 39777</a><span></span><a href="../index.html">RAHA999 · 10% OFF</a></div></div>
@@ -131,7 +132,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <div class="page-hero-copy">
         <p class="eyebrow">${esc(groupLabel[area.group] || area.group)} · Raha Spa Bengaluru</p>
         <h1>A spa near ${esc(area.name)}.</h1>
-        <p>Massage, foot rituals, jacuzzi and couples spa at our Bilekahalli spa on Bannerghatta Road, near IIM Bangalore.</p>
+        <p>${isLocal ? `Raha Spa is ${esc(area.km)}, close to ${esc(area.landmarks)}.` : `Raha Spa is ${esc(area.km)} from ${esc(area.name)}, via ${esc(area.landmarks)}.`}</p>
       </div>
     </section>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">›</span><a href="../venue.html">Locations</a><span aria-hidden="true">›</span><span aria-current="page">Spa near ${esc(area.name)}</span></nav>
@@ -142,8 +143,9 @@ ${JSON.stringify(jsonLd, null, 2)}
           <h2>Spa near ${esc(area.name)}, Bengaluru.</h2>
           <p>${esc(area.intro)}</p>
           <p>${esc(area.note)}</p>
-          <p class="area-pin-codes"><strong>Common PIN code${plural} for ${esc(area.name)}:</strong> ${esc(pins)}. PIN boundaries can vary by street; Raha Spa is at Bilekahalli PIN 560076.</p>
-          <p class="area-one-location">Raha Spa has one Bengaluru location: ${esc(SPA.addressLine)}.</p>
+          <h3>Getting here from ${esc(area.name)}</h3>
+          <p>${esc(area.route)}</p>
+          <p class="area-pin-codes"><strong>${esc(area.name)} PIN code${plural}:</strong> ${esc(pins)}</p>
           <div class="location-actions">
             <a class="button button-dark" href="${esc(directions)}" target="_blank" rel="noopener">Get directions from ${esc(area.name)}</a>
             <a href="tel:+917795839777">Call 77958 39777</a>
@@ -153,12 +155,11 @@ ${JSON.stringify(jsonLd, null, 2)}
       </div>
       <div class="area-services">
         <p class="eyebrow dark">At Raha Spa</p>
-        <h2>Spa treatments for guests from ${esc(area.name)}.</h2>
-        <div><a href="../specialization.html">Massage &amp; body care <span>Explore services ↗</span></a><a href="../treatments/foot-reflexology-bangalore.html">Foot massage <span>Explore services ↗</span></a><a href="../treatments/jacuzzi-spa-bangalore.html">Jacuzzi &amp; warm bath <span>Explore services ↗</span></a><a href="../treatments/couples-spa-bangalore.html">Couples spa <span>Explore services ↗</span></a></div>
-        <p>Experiences and availability may vary. Contact us to confirm the current menu and timings.</p>
+        <h2>Popular with guests from ${esc(area.name)}.</h2>
+        <div>${area.suits.map((s) => `<a href="../treatments/${s.slug}.html">${esc(s.label)} <span>${esc(s.why)} ↗</span></a>`).join('')}<a href="../specialization.html">Full spa menu <span>All treatments ↗</span></a></div>
       </div>
     </section>
-${ownerContent}    <section class="page-section faq-section area-faq">
+    <section class="page-section faq-section area-faq">
       <div class="page-section-heading"><p class="eyebrow dark">Good to know</p><h2>Questions from ${esc(area.name)} guests.</h2></div>
       <div class="faq-list">
 ${faqs.map(([q, a]) => `        <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
