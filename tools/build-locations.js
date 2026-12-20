@@ -34,11 +34,13 @@ function page(area) {
     .slice(0, 6);
 
   const faqs = [
-    [`Is there a Raha Spa branch in ${area.name}?`, `Raha Spa has one Bengaluru location: ${SPA.addressLine}. Guests from ${area.name} visit us there.`],
-    [`What are Raha Spa's opening hours?`, 'We are open every day from 10:00 AM to 11:00 PM. Please call ahead to confirm therapist availability.'],
-    [`How do I book a spa appointment from ${area.name}?`, 'Call or WhatsApp us on 77958 39777, or send an enquiry through our contact page. Our team will confirm your time.'],
-    ['Which spa treatments can I ask about?', 'Massage and body care, foot rituals, jacuzzi and warm-bath experiences, and couples spa. Ask us to confirm the current menu.'],
+    [`How far is Raha Spa from ${area.name}?`, area.km === 'right here' || area.km === 'on the same road'
+      ? `Raha Spa is ${area.km}: SRK Towers, above Vishal Mart, Bilekahalli. Nearby landmarks include ${area.landmarks}.`
+      : `Raha Spa in Bilekahalli is ${area.km} by road from ${area.name}. Along the way you will pass ${area.landmarks}.`],
+    [`What is the best route from ${area.name}?`, area.route],
+    [`Which treatment suits guests from ${area.name}?`, `For guests coming from ${area.name}, we suggest ${area.suits.map((s) => `${s.label}, ${s.why}`).join('; or ')}.`],
   ];
+  const isLocal = area.km === 'right here' || area.km === 'on the same road';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -131,7 +133,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <div class="page-hero-copy">
         <p class="eyebrow">${esc(groupLabel[area.group] || area.group)} · Raha Spa Bengaluru</p>
         <h1>A spa near ${esc(area.name)}.</h1>
-        <p>Massage, foot rituals, jacuzzi and couples spa at our Bilekahalli spa on Bannerghatta Road, near IIM Bangalore.</p>
+        <p>${isLocal ? `Raha Spa is ${esc(area.km)}, close to ${esc(area.landmarks)}.` : `Raha Spa is ${esc(area.km)} from ${esc(area.name)}, via ${esc(area.landmarks)}.`}</p>
       </div>
     </section>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">›</span><a href="../venue.html">Locations</a><span aria-hidden="true">›</span><span aria-current="page">Spa near ${esc(area.name)}</span></nav>
@@ -142,8 +144,9 @@ ${JSON.stringify(jsonLd, null, 2)}
           <h2>Spa near ${esc(area.name)}, Bengaluru.</h2>
           <p>${esc(area.intro)}</p>
           <p>${esc(area.note)}</p>
-          <p class="area-pin-codes"><strong>Common PIN code${plural} for ${esc(area.name)}:</strong> ${esc(pins)}. PIN boundaries can vary by street; Raha Spa is at Bilekahalli PIN 560076.</p>
-          <p class="area-one-location">Raha Spa has one Bengaluru location: ${esc(SPA.addressLine)}.</p>
+          <h3>Getting here from ${esc(area.name)}</h3>
+          <p>${esc(area.route)}</p>
+          <p class="area-pin-codes"><strong>${esc(area.name)} PIN code${plural}:</strong> ${esc(pins)}</p>
           <div class="location-actions">
             <a class="button button-dark" href="${esc(directions)}" target="_blank" rel="noopener">Get directions from ${esc(area.name)}</a>
             <a href="tel:+917795839777">Call 77958 39777</a>
@@ -153,9 +156,8 @@ ${JSON.stringify(jsonLd, null, 2)}
       </div>
       <div class="area-services">
         <p class="eyebrow dark">At Raha Spa</p>
-        <h2>Spa treatments for guests from ${esc(area.name)}.</h2>
-        <div><a href="../specialization.html">Massage &amp; body care <span>Explore services ↗</span></a><a href="../treatments/foot-reflexology-bangalore.html">Foot massage <span>Explore services ↗</span></a><a href="../treatments/jacuzzi-spa-bangalore.html">Jacuzzi &amp; warm bath <span>Explore services ↗</span></a><a href="../treatments/couples-spa-bangalore.html">Couples spa <span>Explore services ↗</span></a></div>
-        <p>Experiences and availability may vary. Contact us to confirm the current menu and timings.</p>
+        <h2>Popular with guests from ${esc(area.name)}.</h2>
+        <div>${area.suits.map((s) => `<a href="../treatments/${s.slug}.html">${esc(s.label)} <span>${esc(s.why)} ↗</span></a>`).join('')}<a href="../specialization.html">Full spa menu <span>All treatments ↗</span></a></div>
       </div>
     </section>
 ${ownerContent}    <section class="page-section faq-section area-faq">
