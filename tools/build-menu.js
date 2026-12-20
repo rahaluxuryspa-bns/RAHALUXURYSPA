@@ -12,7 +12,7 @@ const { SIGNATURE, MENU_GROUPS } = require('./menu-data');
 
 const root = path.join(__dirname, '..');
 const esc = (value) => String(value)
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  .replace(/&(?!\s)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const bySlug = Object.fromEntries(treatments.map((t) => [t.slug, t]));
 const get = (slug) => {
   if (!bySlug[slug]) throw new Error(`tools/menu-data.js: unknown treatment slug "${slug}"`);

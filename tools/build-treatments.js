@@ -11,7 +11,7 @@ const outDir = path.join(root, 'treatments');
 fs.mkdirSync(outDir, { recursive: true });
 
 const esc = (value) => String(value)
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  .replace(/&(?!\s)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const bySlug = Object.fromEntries(treatments.map((t) => [t.slug, t]));
 // Menu photos (assets/img/menu/) have their caption baked in at the bottom left,
 // so keep that corner in view unless the treatment sets its own imagePos.

@@ -14,7 +14,7 @@ const source = fs.readFileSync(path.join(__dirname, 'location-areas.js'), 'utf8'
 const locationAreas = vm.runInNewContext(`${source}\nlocationAreas;`);
 
 const esc = (value) => String(value)
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  .replace(/&(?!\s)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const groupLabel = { Nearby: 'Nearby', 'South Bengaluru': 'South Bengaluru', 'Premium neighbourhoods': 'Premium neighbourhood' };
 
