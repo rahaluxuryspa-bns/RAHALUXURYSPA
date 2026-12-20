@@ -3,7 +3,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { SITE_URL, SPA } = require('./site-config');
+const { SITE_URL, SPA, KEYWORDS } = require('./site-config');
 const { treatments, GOOGLE_RATING } = require('./treatments-data');
 
 const root = path.join(__dirname, '..');
@@ -29,6 +29,7 @@ function page(t) {
   const priceText = t.price || "Call for today's rates";
   const durationText = t.duration || 'Ask us';
   const description = `${t.h1} at Raha Spa, Bilekahalli near IIM Bangalore: ${t.summary}. Open daily 10 AM–11 PM. Call or WhatsApp 77958 39777.`;
+  const keywords = KEYWORDS;
   const quickAnswer = `${t.name} at Raha Spa is ${t.summary}.${t.price ? ` Prices start at ${t.price}${t.duration ? ` for ${t.duration}` : ''}.` : ''} The spa is at SRK Towers, Bannerghatta Road, Bilekahalli (near IIM Bangalore) in South Bengaluru, and is open daily from 10 AM to 11 PM.`;
   const waText = encodeURIComponent(`Hello Raha Spa, I would like to book ${t.name}.`);
   const faqs = [
@@ -86,6 +87,7 @@ function page(t) {
   <meta name="theme-color" content="#232C26">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  <meta name="keywords" content="${esc(keywords)}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="${url}">
   <meta name="geo.region" content="IN-KA">

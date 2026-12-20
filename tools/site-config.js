@@ -30,4 +30,14 @@ const SPA = {
   }],
 };
 
-module.exports = { SITE_URL, SPA };
+// Meta keywords: the same list on every page (home page wording).
+const KEYWORDS = 'Body Massage in Bannerghatta, body massage centre in Bangalore, Female to Male Body Massage in Bangalore, massage parlour in Bangalore, body massage near me, Female to Male spa near me, Jacuzzi spa near me, Body massage spa near me, Massage spa near me Bannerghatta road, Sports spa near me, Body massage in Bangalore, massage spa in Bangalore, Bangalore massage centres in bannerghatta road, Massage spa bannerghatta road, Massage near me, Body massage near me, Massage near bannerghatta road IIMB Metro station, Massage spa near fortis hospital bannerghatta road, Massage spa near Apollo hospital bannerghatta road, Aroma massage spa, Swedish massage, Loomi loomi massage, Sports Massage, red wine massage, oil massage, Deep tissue massage, hot stone massage, Trigger point massage';
+
+// Area pages: "Bannerghatta" / "Bannerghatta road" becomes the area name.
+// The three landmark keywords (IIMB Metro, Fortis, Apollo) stay as they are,
+// because those landmarks really are on Bannerghatta Road.
+const areaKeywords = (areaName) => KEYWORDS.split(', ')
+  .map((k) => (/IIMB|fortis|apollo/i.test(k) ? k : k.replace(/bannerghatta( road)?/i, areaName)))
+  .join(', ');
+
+module.exports = { SITE_URL, SPA, KEYWORDS, areaKeywords };
