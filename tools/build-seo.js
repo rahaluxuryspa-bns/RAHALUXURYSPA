@@ -328,3 +328,6 @@ ${menuTreatments.map((t) => `- [${t.name}](${SITE_URL}/treatments/${t.slug}.html
 ${locationAreas.map((a) => `- [Spa near ${a.name}](${SITE_URL}/locations/${a.slug}.html)`).join('\n')}
 `);
 console.log('llms.txt written.');
+
+// Image alt text = meta keywords (tools/alt-keywords.js)
+require('./alt-keywords').run(root);
