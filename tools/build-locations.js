@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { SITE_URL, SPA, areaKeywords } = require('./site-config');
+const { SITE_URL, SPA, keywordsFor } = require('./site-config');
 
 const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(__dirname, 'location-areas.js'), 'utf8');
@@ -24,7 +24,7 @@ function page(area) {
   const url = `${SITE_URL}/locations/${area.slug}.html`;
   const title = `Spa & Massage near ${area.name}, Bengaluru | Raha Spa`;
   const description = `Spa near ${area.name}, Bengaluru? Raha Spa offers massage, jacuzzi, foot rituals & couples spa at SRK Towers, Bannerghatta Road, Bilekahalli. Open daily 10 AM–11 PM.`;
-  const keywords = areaKeywords(area.name);
+  const keywords = keywordsFor(area.name, area.nearby);
   const heroImage = area.group === 'Nearby' ? 'aromatherapy-candles-towels-spa.jpg' : 'jacuzzi-bubble-bath-spa-bengaluru.jpg';
   const directions = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${area.name}, Bengaluru`)}&destination=${encodeURIComponent('SRK Towers, Bannerghatta Road, Bilekahalli, Bengaluru, near IIM Bangalore')}`;
 

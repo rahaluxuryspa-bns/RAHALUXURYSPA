@@ -33,11 +33,27 @@ const SPA = {
 // Meta keywords: the same list on every page (home page wording).
 const KEYWORDS = 'Body Massage in Bannerghatta, body massage centre in Bangalore, Female to Male Body Massage in Bangalore, massage parlour in Bangalore, body massage near me, Female to Male spa near me, Jacuzzi spa near me, Body massage spa near me, Massage spa near me Bannerghatta road, Sports spa near me, Body massage in Bangalore, massage spa in Bangalore, Bangalore massage centres in bannerghatta road, Massage spa bannerghatta road, Massage near me, Body massage near me, Massage near bannerghatta road IIMB Metro station, Massage spa near fortis hospital bannerghatta road, Massage spa near Apollo hospital bannerghatta road, Aroma massage spa, Swedish massage, Loomi loomi massage, Sports Massage, red wine massage, oil massage, Deep tissue massage, hot stone massage, Trigger point massage';
 
-// Area pages: "Bannerghatta" / "Bannerghatta road" becomes the area name.
+// "Bangalore" in the keywords becomes nearby area, road or landmark names, one per keyword.
+// Main and treatment pages use the areas around the spa; each area page uses
+// its own neighbours (the nearby list in tools/location-areas.js).
+const SPA_NEARBY = ['Bilekahalli', 'Vega City Mall', 'JP Nagar', 'Jayadeva Hospital', 'Arekere', 'Royal Meenakshi Mall'];
+
+// Area pages also swap "Bannerghatta" / "Bannerghatta road" for the area name.
 // The three landmark keywords (IIMB Metro, Fortis, Apollo) stay as they are,
 // because those landmarks really are on Bannerghatta Road.
-const areaKeywords = (areaName) => KEYWORDS.split(', ')
-  .map((k) => (/IIMB|fortis|apollo/i.test(k) ? k : k.replace(/bannerghatta( road)?/i, areaName)))
-  .join(', ');
+// Roads and landmarks read "near X"; areas read "in X".
+const isLandmark = (name) => /road|mall|hospital|signal|circle|lake|board|city|park|temple|bazaar|feet/i.test(name);
 
-module.exports = { SITE_URL, SPA, KEYWORDS, areaKeywords };
+const keywordsFor = (areaName = null, nearby = SPA_NEARBY) => {
+  let n = 0;
+  const next = () => nearby[n++ % nearby.length];
+  return KEYWORDS.split(', ').map((k) => {
+    if (areaName && !/IIMB|fortis|apollo/i.test(k)) k = k.replace(/bannerghatta( road)?/i, areaName);
+    if (/^Bangalore massage centres in /i.test(k)) { const p = next(); return `massage centres ${isLandmark(p) ? 'near' : 'in'} ${p}`; }
+    if (!/Bangalore/.test(k)) return k;
+    const p = next();
+    return isLandmark(p) ? k.replace(/\bin Bangalore/, `near ${p}`) : k.replace(/Bangalore/, p);
+  }).join(', ');
+};
+
+module.exports = { SITE_URL, SPA, KEYWORDS, keywordsFor };
