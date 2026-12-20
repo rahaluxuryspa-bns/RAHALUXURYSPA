@@ -14,6 +14,7 @@ const treatments = [
   // ===== Raha Spa menu (in menu order) =====
   {
     slug: 'raha-signature-four-hand-massage-milk-bath',
+    homeAlt: 'body massage centre in Bangalore',
     name: 'Raha Signature: Four Hand Massage & Jacuzzi Milk Bath',
     short: 'Raha Signature',
     h1: 'Raha Signature: Four Hand Massage & Jacuzzi Milk Bath',
@@ -69,6 +70,7 @@ const treatments = [
   },
   {
     slug: 'thai-stretch-massage-bangalore',
+    homeAlt: 'Body massage in Bangalore',
     name: 'Thai Dry Massage',
     short: 'Thai Dry',
     h1: 'Thai Dry Massage in Bangalore',
@@ -100,6 +102,7 @@ const treatments = [
   },
   {
     slug: 'swedish-massage-bangalore',
+    homeAlt: 'Swedish massage',
     name: 'Swedish Massage',
     h1: 'Swedish Massage in Bangalore',
     category: 'Massage',
@@ -128,6 +131,7 @@ const treatments = [
   },
   {
     slug: 'deep-tissue-massage-bangalore',
+    homeAlt: 'Deep tissue massage',
     name: 'Deep Tissue Massage',
     h1: 'Deep Tissue Massage in Bangalore',
     category: 'Massage',
@@ -155,6 +159,7 @@ const treatments = [
   },
   {
     slug: 'balinese-massage-bangalore',
+    homeAlt: 'Massage near me',
     name: 'Balinese Massage',
     h1: 'Balinese Massage in Bangalore',
     category: 'Massage',
@@ -292,6 +297,7 @@ const treatments = [
   // ===== New from the RAHA massage menu (Dec 2026) =====
   {
     slug: 'lomi-lomi-massage-bangalore',
+    homeAlt: 'Loomi loomi massage',
     name: 'Lomi Lomi Massage',
     h1: 'Lomi Lomi Massage in Bangalore',
     category: 'Massage',
@@ -320,6 +326,7 @@ const treatments = [
   },
   {
     slug: 'detox-massage-bangalore',
+    homeAlt: 'oil massage',
     name: 'Detoxifying Massage',
     short: 'Detoxifying',
     h1: 'Detoxifying Massage in Bangalore',
@@ -349,6 +356,7 @@ const treatments = [
   },
   {
     slug: 'red-wine-massage-bangalore',
+    homeAlt: 'red wine massage',
     name: 'Red Wine Massage',
     short: 'Red Wine',
     h1: 'Red Wine Massage in Bangalore',
@@ -378,6 +386,7 @@ const treatments = [
   },
   {
     slug: 'trigger-point-massage-bangalore',
+    homeAlt: 'Trigger point massage',
     name: 'Trigger Point Massage',
     short: 'Trigger Point',
     h1: 'Trigger Point Massage in Bangalore',
@@ -407,6 +416,7 @@ const treatments = [
   },
   {
     slug: 'exotic-massage-bangalore',
+    homeAlt: 'Body massage near me',
     name: 'Exotic Massage',
     short: 'Exotic',
     h1: 'Exotic Tropical Massage in Bangalore',
@@ -436,6 +446,7 @@ const treatments = [
   },
   {
     slug: 'sports-massage-bangalore',
+    homeAlt: 'Sports Massage',
     name: 'Sports Massage',
     short: 'Sports',
     h1: 'Sports Massage in Bangalore',
@@ -465,6 +476,7 @@ const treatments = [
   },
   {
     slug: 'four-hands-massage-bangalore',
+    homeAlt: 'Massage spa near Apollo hospital bannerghatta road',
     name: 'Four Hands Massage',
     short: 'Four Hands',
     h1: 'Four Hands Massage in Bangalore',
@@ -496,6 +508,7 @@ const treatments = [
   },
   {
     slug: 'couple-massage-jacuzzi-bangalore',
+    homeAlt: 'Female to Male spa near me',
     name: 'Couple Massage with Jacuzzi',
     short: 'Couple + Jacuzzi',
     h1: 'Couple Massage with Jacuzzi Tub Bath in Bangalore',
@@ -526,6 +539,7 @@ const treatments = [
   },
   {
     slug: 'full-body-scrub-massage-bangalore',
+    homeAlt: 'Massage spa near fortis hospital bannerghatta road',
     name: 'Full Body Scrub Massage',
     short: 'Full Body Scrub',
     h1: 'Full Body Scrub Massage in Bangalore',
@@ -557,6 +571,7 @@ const treatments = [
   // ===== Other treatments (please confirm they are still offered) =====
   {
     slug: 'couples-spa-bangalore',
+    homeAlt: 'Female to Male Body Massage in Bangalore',
     name: 'Couple Massage',
     short: 'Couple',
     h1: 'Couple Massage in Bangalore',
@@ -586,6 +601,7 @@ const treatments = [
   },
   {
     slug: 'aromatherapy-massage-bangalore',
+    homeAlt: 'Aroma massage spa',
     name: 'Aroma Massage',
     short: 'Aroma',
     h1: 'Aroma Massage (Aromatherapy) in Bangalore',
