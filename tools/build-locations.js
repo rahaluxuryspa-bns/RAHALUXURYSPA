@@ -12,8 +12,6 @@ const { SITE_URL, SPA } = require('./site-config');
 const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(__dirname, 'location-areas.js'), 'utf8');
 const locationAreas = vm.runInNewContext(`${source}\nlocationAreas;`);
-// Raha Spa's own About text and treatment menu, the same on every area page.
-const ownerContent = fs.readFileSync(path.join(__dirname, 'location-owner-content.html'), 'utf8');
 
 const esc = (value) => String(value)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -26,6 +24,7 @@ function page(area) {
   const url = `${SITE_URL}/locations/${area.slug}.html`;
   const title = `Spa & Massage near ${area.name}, Bengaluru | Raha Spa`;
   const description = `Spa near ${area.name}, Bengaluru? Raha Spa offers massage, jacuzzi, foot rituals & couples spa at SRK Towers, Bannerghatta Road, Bilekahalli. Open daily 10 AM–11 PM.`;
+  const keywords = [`spa near ${area.name}`, `massage near ${area.name}`, `spa in ${area.name} Bangalore`, `massage centre ${area.name}`, `jacuzzi spa near ${area.name}`, `couple spa near ${area.name}`, `spa near ${area.pinCodes[0]}`, 'Raha Spa Bilekahalli'].join(', ');
   const heroImage = area.group === 'Nearby' ? 'aromatherapy-candles-towels-spa.jpg' : 'jacuzzi-bubble-bath-spa-bengaluru.jpg';
   const directions = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${area.name}, Bengaluru`)}&destination=${encodeURIComponent('SRK Towers, Bannerghatta Road, Bilekahalli, Bengaluru, near IIM Bangalore')}`;
 
@@ -93,6 +92,7 @@ function page(area) {
   <meta name="theme-color" content="#232C26">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  <meta name="keywords" content="${esc(keywords)}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="${url}">
   <meta name="geo.region" content="IN-KA">
@@ -117,7 +117,6 @@ ${JSON.stringify(jsonLd, null, 2)}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=20261213f">
-  <link rel="stylesheet" href="../area-own-content.css">
 </head>
 <body class="content-page location-detail-page" data-area="${area.slug}">
   <div class="topbar"><p>Open daily: 10:00 AM – 11:00 PM</p><div><a href="tel:+917795839777">77958 39777</a><span></span><a href="../index.html">RAHA999 · 10% OFF</a></div></div>
@@ -160,7 +159,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <div>${area.suits.map((s) => `<a href="../treatments/${s.slug}.html">${esc(s.label)} <span>${esc(s.why)} ↗</span></a>`).join('')}<a href="../specialization.html">Full spa menu <span>All treatments ↗</span></a></div>
       </div>
     </section>
-${ownerContent}    <section class="page-section faq-section area-faq">
+    <section class="page-section faq-section area-faq">
       <div class="page-section-heading"><p class="eyebrow dark">Good to know</p><h2>Questions from ${esc(area.name)} guests.</h2></div>
       <div class="faq-list">
 ${faqs.map(([q, a]) => `        <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
