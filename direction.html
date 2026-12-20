@@ -126,6 +126,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261213f">
+  <link rel="stylesheet" href="reach-us.css">
 </head>
 <body class="content-page">
   <div class="topbar"><p>Open daily: 10:00 AM – 11:00 PM</p><div><a href="tel:+917795839777">77958 39777</a><span></span><a href="index.html">RAHA999 · 10% OFF</a></div></div>
@@ -159,6 +160,73 @@
         <button class="button button-dark" type="submit">Continue by email</button>
         <p class="form-note">This opens your email app with your enquiry prepared. Please send the email to complete your request; online submission is not available yet.</p>
         <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="page-section reach-us" id="how-to-reach">
+      <div class="page-section-heading"><p class="eyebrow dark">How to reach us</p><h2>Directions to Raha Spa.</h2><p>Above Vishal Mart, 3rd Floor, SRK Towers, Bannerghatta Road, Bilekahalli. Opposite IIM Bangalore.</p></div>
+      <div class="reach-grid">
+        <article class="reach-card">
+          <span class="reach-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 11h16M8 15h.01M16 15h.01M8 18l-2 3M16 18l2 3"/></svg></span>
+          <h3>By metro</h3>
+          <p>Take the <strong>Namma Metro Pink Line</strong> and get off at <strong>Bilekahalli IIM-B</strong> station on Bannerghatta Road. SRK Towers is close by, above Vishal Mart.</p>
+          <p>Coming on the <strong>Yellow Line</strong>? Change to the Pink Line at <strong>Jayadeva Hospital</strong>.</p>
+          <p class="reach-note">Check BMRCL for current timings before you travel.</p>
+        </article>
+        <article class="reach-card">
+          <span class="reach-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6 3h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 10h16M8 14h.01M16 14h.01M7 18v3M17 18v3"/></svg></span>
+          <h3>By bus</h3>
+          <p>Many <strong>BMTC</strong> buses run along Bannerghatta Road. Get off at the <strong>IIM Bangalore</strong> stop and look for SRK Towers above Vishal Mart.</p>
+        </article>
+        <article class="reach-card">
+          <span class="reach-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16M4 16h16v3H4zM7 19v2M17 19v2M9 6h6"/></svg></span>
+          <h3>By cab or auto</h3>
+          <p>Ask for <strong>SRK Towers, above Vishal Mart, Bannerghatta Road</strong>, opposite IIM Bangalore. We are on the 3rd floor.</p>
+          <p>Need help finding the entrance? Call us on <a href="tel:+917795839777">77958 39777</a>.</p>
+        </article>
+      </div>
+      <form class="reach-from" action="https://www.google.com/maps/dir/" method="get" target="_blank" rel="noopener">
+        <input type="hidden" name="api" value="1">
+        <input type="hidden" name="destination" value="SRK Towers, Bannerghatta Road, Bilekahalli, Bengaluru, near IIM Bangalore">
+        <div class="reach-from-copy"><h3>Directions from your area</h3><p>Choose where you are coming from and Google Maps opens with the route.</p></div>
+        <div class="reach-from-controls">
+          <label class="sr-only" for="reach-origin">Your area</label>
+          <select id="reach-origin" name="origin" required>
+              <option value="">Choose your area</option>
+              <optgroup label="Nearby">
+                <option value="Bilekahalli, Bengaluru">Bilekahalli</option>
+                <option value="IIM Bangalore, Bengaluru">IIM Bangalore</option>
+                <option value="Bannerghatta Road, Bengaluru">Bannerghatta Road</option>
+                <option value="JP Nagar, Bengaluru">JP Nagar</option>
+                <option value="Arekere, Bengaluru">Arekere</option>
+                <option value="Hulimavu, Bengaluru">Hulimavu</option>
+                <option value="Gottigere, Bengaluru">Gottigere</option>
+                <option value="Akshaya Nagar, Bengaluru">Akshaya Nagar</option>
+                <option value="Begur, Bengaluru">Begur</option>
+                <option value="Bommanahalli, Bengaluru">Bommanahalli</option>
+              </optgroup>
+              <optgroup label="South Bengaluru">
+                <option value="Vijaya Bank Layout, Bengaluru">Vijaya Bank Layout</option>
+                <option value="Devarachikkanahalli, Bengaluru">Devarachikkanahalli</option>
+                <option value="Doddakallasandra, Bengaluru">Doddakallasandra</option>
+                <option value="Kumaraswamy Layout, Bengaluru">Kumaraswamy Layout</option>
+                <option value="Uttarahalli, Bengaluru">Uttarahalli</option>
+                <option value="BTM Layout, Bengaluru">BTM Layout</option>
+                <option value="Banashankari, Bengaluru">Banashankari</option>
+                <option value="Basavanagudi, Bengaluru">Basavanagudi</option>
+              </optgroup>
+              <optgroup label="Premium neighbourhoods">
+                <option value="Jayanagar, Bengaluru">Jayanagar</option>
+                <option value="HSR Layout, Bengaluru">HSR Layout</option>
+                <option value="Koramangala, Bengaluru">Koramangala</option>
+                <option value="Indiranagar, Bengaluru">Indiranagar</option>
+                <option value="Sarjapur Road, Bengaluru">Sarjapur Road</option>
+                <option value="Richmond Town, Bengaluru">Richmond Town</option>
+                <option value="Lavelle Road, Bengaluru">Lavelle Road</option>
+              </optgroup>
+          </select>
+          <button class="button button-dark" type="submit">Get directions</button>
+          <a class="reach-here" href="https://www.google.com/maps/dir/?api=1&amp;destination=SRK%20Towers%2C%20Bannerghatta%20Road%2C%20Bilekahalli%2C%20Bengaluru%2C%20near%20IIM%20Bangalore" target="_blank" rel="noopener">Or use my current location &rarr;</a>
+        </div>
       </form>
     </section>
     <section class="page-section faq-section" id="faq">

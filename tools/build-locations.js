@@ -12,6 +12,8 @@ const { SITE_URL, SPA } = require('./site-config');
 const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(__dirname, 'location-areas.js'), 'utf8');
 const locationAreas = vm.runInNewContext(`${source}\nlocationAreas;`);
+// Raha Spa's own About text and treatment menu, the same on every area page.
+const ownerContent = fs.readFileSync(path.join(__dirname, 'location-owner-content.html'), 'utf8');
 
 const esc = (value) => String(value)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -113,6 +115,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=20261213f">
+  <link rel="stylesheet" href="../area-own-content.css">
 </head>
 <body class="content-page location-detail-page" data-area="${area.slug}">
   <div class="topbar"><p>Open daily: 10:00 AM – 11:00 PM</p><div><a href="tel:+917795839777">77958 39777</a><span></span><a href="../index.html">RAHA999 · 10% OFF</a></div></div>
@@ -155,7 +158,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <p>Experiences and availability may vary. Contact us to confirm the current menu and timings.</p>
       </div>
     </section>
-    <section class="page-section faq-section area-faq">
+${ownerContent}    <section class="page-section faq-section area-faq">
       <div class="page-section-heading"><p class="eyebrow dark">Good to know</p><h2>Questions from ${esc(area.name)} guests.</h2></div>
       <div class="faq-list">
 ${faqs.map(([q, a]) => `        <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}

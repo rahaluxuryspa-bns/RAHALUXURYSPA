@@ -1,0 +1,72 @@
+/* Treatment popup card (see treatment-popup.js) */
+.menu-card { cursor: pointer; }
+html.txm-open { overflow: hidden; }
+
+.txm { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 24px; opacity: 0; transition: opacity .2s ease; }
+.txm.is-visible { opacity: 1; }
+.txm[hidden] { display: none; }
+.txm-backdrop { position: absolute; inset: 0; background: rgba(20, 26, 22, .62); backdrop-filter: blur(3px); }
+
+.txm-card { position: relative; width: min(760px, 100%); max-height: calc(100vh - 48px); overflow-y: auto; border-radius: 10px; background: #fbfaf7; color: #232c26; box-shadow: 0 24px 70px rgba(0, 0, 0, .35); transform: translateY(14px) scale(.98); transition: transform .2s ease; outline: none; overscroll-behavior: contain; }
+.txm.is-visible .txm-card { transform: none; }
+
+.txm-close { position: sticky; top: 12px; float: right; z-index: 2; width: 40px; height: 40px; margin: 12px 12px -52px 0; border: 0; border-radius: 50%; background: rgba(251, 250, 247, .94); color: #232c26; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
+.txm-close:hover { background: #fff; }
+
+.txm-media { aspect-ratio: 16 / 8; overflow: hidden; background: #e3e5df; }
+.txm-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.txm-body { padding: 26px 32px 32px; }
+.txm-body h2 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(28px, 4vw, 38px); font-weight: 600; line-height: 1.1; }
+.txm-tagline { margin: 8px 0 0; color: #58675f; }
+
+.txm-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 20px 0 0; border: 1px solid rgba(35, 44, 38, .14); border-radius: 6px; background: #fff; }
+.txm-facts > div { padding: 12px 14px; border-left: 1px solid rgba(35, 44, 38, .12); }
+.txm-facts > div:first-child { border-left: 0; }
+.txm-facts dt { color: #5c6a62; font-size: 12px; }
+.txm-facts dd { margin: 4px 0 0; font-weight: 600; }
+
+.txm-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.txm-actions a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px; }
+.txm-actions a svg { width: 18px; height: 18px; }
+.txm-actions a span { display: flex; flex-direction: column; line-height: 1.2; }
+.txm-actions a small { font-size: 11px; font-weight: 400; }
+.txm-actions .tx-call { background: #232c26; color: #f6f1e6; }
+.txm-actions .tx-wa { background: #25d366; color: #fff; }
+.txm-actions a:hover { filter: brightness(1.08); }
+
+.txm-section { margin-top: 24px; }
+.txm-section h3 { margin: 0 0 10px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 22px; font-weight: 600; }
+.txm-section p { margin: 0 0 10px; line-height: 1.65; }
+.txm-section .tx-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.txm-section .tx-steps li { padding: 14px; border: 1px solid rgba(35, 44, 38, .12); border-radius: 6px; background: #fff; counter-increment: step; }
+.txm-section .tx-steps li::before { content: "0" counter(step); display: block; color: #b8964f; font-family: "Cormorant Garamond", Georgia, serif; font-size: 22px; }
+.txm-section .tx-steps strong { display: block; margin: 4px 0; }
+.txm-section .tx-steps p { margin: 0; color: #58675f; font-size: 14px; line-height: 1.5; }
+.txm-section .tx-goodfor { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.txm-section .tx-goodfor li { padding: 6px 14px; border-radius: 20px; background: #efe9dc; font-size: 14px; }
+.txm-section details { padding: 12px 0; border-bottom: 1px solid rgba(35, 44, 38, .14); }
+.txm-section summary { font-weight: 500; cursor: pointer; }
+.txm-section details p { margin: 8px 0 0; color: #58675f; }
+
+.txm-note { margin: 22px 0 0; color: #6b776f; font-size: 13px; }
+.txm-full { display: inline-block; margin-top: 18px; color: #315847; font-weight: 600; text-decoration: none; }
+.txm-full:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .txm { padding: 0; align-items: end; }
+  .txm-card { max-height: 92vh; border-radius: 16px 16px 0 0; }
+  .txm-body { padding: 20px 18px 28px; }
+  .txm-facts { grid-template-columns: 1fr 1fr; }
+  .txm-facts > div:nth-child(3) { grid-column: 1 / -1; border-left: 0; border-top: 1px solid rgba(35, 44, 38, .12); }
+  .txm-section .tx-steps { grid-template-columns: 1fr; }
+  .txm-actions a { flex: 1 1 140px; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .txm, .txm-card { transition: none; }
+}
+
+/* The site forces Poppins on every element (styles.css), so the serif needs !important here. */
+.txm-body h2, .txm-section h3, .txm-section .tx-steps li::before { font-family: "Cormorant Garamond", Georgia, serif !important; }
+.txm-body h2 { font-size: clamp(28px, 4vw, 38px) !important; line-height: 1.1 !important; }
+.txm-media img { border-radius: 0; }

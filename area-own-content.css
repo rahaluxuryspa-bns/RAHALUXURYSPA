@@ -1,0 +1,24 @@
+/* Area pages: Raha Spa's own About text and treatment menu (tools/location-owner-content.html) */
+.area-own { width: min(1128px, 88vw); margin: 0 auto; padding: 72px 0; display: grid; gap: 64px; }
+
+.area-own-story { max-width: 820px; }
+.area-own-story h2 { margin: 0 0 20px; color: var(--ink); font-size: clamp(30px, 4vw, 44px) !important; line-height: 1.2 !important; }
+.area-own-story h3 { margin: 36px 0 14px; color: var(--ink); font-size: 24px; }
+.area-own-story p { margin: 0 0 16px; color: #53625a; line-height: 1.8; }
+.area-own-quote { padding: 4px 0 4px 18px; border-left: 3px solid #b8964f; color: #232c26 !important; font-size: 19px; font-style: italic; }
+.area-own-statement { padding: 20px 24px; border-radius: 12px; background: #232c26; color: #f6f1e6 !important; font-size: 17px; }
+
+.area-own-menu .area-own-intro { max-width: 720px; margin: 0 0 28px; color: #53625a; line-height: 1.8; }
+.area-own-menu ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.area-own-menu li a { display: flex; flex-direction: column; height: 100%; padding: 22px 22px 20px; border: 1px solid rgba(35, 44, 38, .12); border-radius: 12px; background: #fbfaf7; color: inherit; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.area-own-menu li a:hover, .area-own-menu li a:focus-visible { transform: translateY(-3px); border-color: rgba(184, 150, 79, .6); box-shadow: 0 12px 28px rgba(35, 44, 38, .1); }
+.area-own-num { color: #b8964f; font-size: 22px; font-weight: 600; }
+.area-own-menu h3 { margin: 6px 0 10px; color: var(--ink); font-size: 18px; line-height: 1.3; }
+.area-own-menu li p { flex: 1; margin: 0 0 14px; color: #58675f; font-size: 14.5px; line-height: 1.7; }
+.area-own-more { color: #315847; font-size: 13px; font-weight: 600; }
+
+@media (max-width: 960px) { .area-own-menu ol { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) {
+  .area-own { padding: 48px 0; gap: 44px; }
+  .area-own-menu ol { grid-template-columns: 1fr; }
+}

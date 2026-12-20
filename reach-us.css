@@ -1,0 +1,27 @@
+/* Direction page: "How to reach us" (metro, bus, cab) and directions from your area */
+.reach-us { width: min(1128px, 88vw); margin: 0 auto; }
+.reach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
+.reach-card { padding: 26px 24px; border: 1px solid rgba(35, 44, 38, .12); border-radius: 12px; background: #fbfaf7; }
+.reach-icon { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 14px; border-radius: 50%; background: #232c26; color: #f1cf86; }
+.reach-icon svg { width: 24px; height: 24px; }
+.reach-card h3 { margin: 0 0 10px; color: var(--ink); font-size: 19px; }
+.reach-card p { margin: 0 0 10px; color: #53625a; font-size: 14.5px; line-height: 1.7; }
+.reach-card strong { color: #232c26; }
+.reach-card a { color: #315847; font-weight: 600; }
+.reach-note { color: #7a857e !important; font-size: 12.5px !important; }
+
+.reach-from { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; align-items: center; margin-top: 22px; padding: 26px 28px; border-radius: 12px; background: #232c26; color: #f6f1e6; }
+.reach-from h3 { margin: 0 0 6px; color: #f6f1e6; font-size: 20px; }
+.reach-from p { margin: 0; color: rgba(246, 241, 230, .75); font-size: 14px; }
+.reach-from-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.reach-from select { flex: 1 1 220px; min-height: 48px; padding: 0 14px; border: 1px solid rgba(246, 241, 230, .3); border-radius: 6px; background: #fbfaf7; color: #232c26; font: inherit; font-size: 14px; }
+.reach-from .button-dark { background: #f1cf86; color: #232c26; }
+.reach-from .button-dark:hover { background: #f6dca3; }
+.reach-here { flex-basis: 100%; color: #f1cf86; font-size: 13px; font-weight: 600; text-decoration: none; }
+.reach-here:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .reach-grid { grid-template-columns: 1fr; }
+  .reach-from { grid-template-columns: 1fr; padding: 22px 20px; }
+  .reach-from .button-dark { flex: 1 1 100%; }
+}
