@@ -448,7 +448,7 @@ const treatments = [
     pressure: 'Firm',
     summary: 'a firm, targeted massage with stretching for active people, runners and gym-goers, focused on the muscles you use most',
     intro: [
-      'Our sports massage is made for active people: runners, cyclists, footballers and regular gym-goers. Your therapist focuses on the muscles you use most, with firm kneading, compression and assisted stretches.',
+      'Sports massage is for more active people, like runners, cyclists, volleyball players, regular athletes and regular gym-goers. Your therapist focuses on the muscles you use most, with firm kneading, compression and assisted stretches.',
       'Book it before an event to feel loose, or afterwards to help tired muscles recover.',
     ],
     expect: [
@@ -479,7 +479,7 @@ const treatments = [
     pressure: 'Your choice',
     summary: 'a massage given by two trained therapists working in sync, mirroring each other\'s strokes across the body',
     intro: [
-      'In a four hands massage, two trained therapists work together, mirroring each other\'s strokes on both sides of the body at the same time. Because your mind cannot follow both, it simply lets go.',
+      'We are the best in the market and specialists in four hand massages: two trained therapists work together, mirroring each other\'s strokes on both sides of the body at the same time. The stress fades, the muscles loosen and feel free, and the body relaxes easily.',
       'Want the full RAHA experience? Try our Raha Signature, which pairs a four hands massage with a jacuzzi milk bath.',
     ],
     expect: [
@@ -569,7 +569,7 @@ const treatments = [
     pressure: 'Your choice',
     summary: 'a shared spa visit for two, with side-by-side massage and an optional private jacuzzi',
     intro: [
-      'Share an unhurried spa visit with your partner, a friend or family member. Two therapists work side by side so you can both relax at the same time.',
+      'Most recommended spa visit with your partner or loved one, a friend or family member. Two therapists work side by side so you can both relax at the same time.',
       'Choose a massage style each, then add the jacuzzi VIP room to make an evening of it. It is a thoughtful gift for anniversaries and birthdays.',
     ],
     expect: [

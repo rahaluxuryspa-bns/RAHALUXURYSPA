@@ -233,3 +233,13 @@ if (categoryCards.length) {
     });
   });
 }
+
+// Area dropdown under "Venue" in the menu (nav-areas.js).
+(() => {
+  const me = document.currentScript;
+  if (!me || document.querySelector('script[data-nav-areas]')) return;
+  const s = document.createElement('script');
+  s.src = new URL('nav-areas.js', me.src).href;
+  s.dataset.navAreas = '';
+  document.body.appendChild(s);
+})();
