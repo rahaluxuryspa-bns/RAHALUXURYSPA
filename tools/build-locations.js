@@ -147,7 +147,7 @@ ${JSON.stringify(jsonLd, null, 2)}
 ${(area.own ? area.own.paragraphs : [area.intro, area.note]).map((p) => `          <p>${esc(p)}</p>`).join('\n')}
           <h3>Getting here from ${esc(area.name)}</h3>
           <p>${esc(area.own ? area.own.route : area.route)}</p>
-          <p class="area-pin-codes"><strong>${esc(area.name)} PIN code${plural}:</strong> ${esc(pins)}</p>
+${area.own && area.own.after ? area.own.after.map((p) => `          <p>${esc(p)}</p>\n`).join('') : ''}          <p class="area-pin-codes"><strong>${esc(area.name)} PIN code${plural}:</strong> ${esc(pins)}</p>
           <div class="location-actions">
             <a class="button button-dark" href="${esc(directions)}" target="_blank" rel="noopener">Get directions from ${esc(area.name)}</a>
             <a href="tel:+917795839777">Call 77958 39777</a>
