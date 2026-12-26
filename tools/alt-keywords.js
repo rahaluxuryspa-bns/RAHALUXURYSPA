@@ -38,7 +38,7 @@ const IMAGE_KEYWORD = {
   'couple-massage-raha-spa.jpg': 'Female to Male Body Massage in Bangalore',
   'couple-jacuzzi-massage-raha-spa.jpg': 'Female to Male spa near me',
   'full-body-scrub-bowls-raha-spa.jpg': 'Massage spa near fortis hospital bannerghatta road',
-  'four-hands-massage-jacuzzi-raha-spa.jpg': 'Sports spa near me',
+  'four-hands-massage-jacuzzi-raha-spa.jpg': ['Massage spa near Apollo hospital bannerghatta road', 'Sports spa near me'],
   'faq-spa-still-life-towels-oil-stones.jpg': 'hot stone massage',
   // Images that are not on the home page
   'spa-therapist-preparing-treatment.jpg': 'massage spa in Bangalore',

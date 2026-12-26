@@ -8,6 +8,8 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { SITE_URL, SPA, keywordsFor } = require('./site-config');
+const { treatments } = require('./treatments-data');
+const { SIGNATURE, MENU_GROUPS } = require('./menu-data');
 
 const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(__dirname, 'location-areas.js'), 'utf8');
@@ -15,6 +17,14 @@ const locationAreas = vm.runInNewContext(`${source}\nlocationAreas;`);
 
 const esc = (value) => String(value)
   .replace(/&(?!\s)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// The home page massages (Signature first, then the home menu), shown on every area page as picture + price.
+const homeMenu = [SIGNATURE, ...MENU_GROUPS.flatMap((g) => g.slugs)].map((slug) => {
+  const t = treatments.find((x) => x.slug === slug);
+  if (!t) throw new Error(`tools/menu-data.js: unknown treatment slug "${slug}"`);
+  return t;
+});
+const imgPos = (t) => t.imagePos || (t.image.startsWith('menu/') ? 'left bottom' : '');
 
 const groupLabel = { Nearby: 'Nearby', 'South Bengaluru': 'South Bengaluru', 'Premium neighbourhoods': 'Premium neighbourhood' };
 
@@ -36,7 +46,7 @@ function page(area) {
   const faqs = [
     [`How far is Raha Spa from ${area.name}?`, isLocal
       ? `Raha Spa is ${area.km}: SRK Towers, above Vishal Mart, Bilekahalli. Nearby landmarks include ${area.landmarks}.`
-      : `Raha Spa in Bilekahalli is ${area.km} by road from ${area.name}. Along the way you will pass ${area.landmarks}.`],
+      : `Raha Spa in Bannerghatta Road, opposite IIMB Metro station, is ${area.km} by road from ${area.name}. Along the way you will pass ${area.landmarks}.`],
     // The route is already shown under "Getting here", so this answers the next thing a guest asks instead of repeating it.
     [`Should I book before coming from ${area.name}?`, isLocal
       ? `We suggest a quick call to 77958 39777 before you come, even from close by, so a room and therapist are ready when you arrive. Raha Spa is open every day, 10 AM to 11 PM.`
@@ -120,6 +130,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=20261213f">
+  <link rel="stylesheet" href="../area-menu.css">
 </head>
 <body class="content-page location-detail-page" data-area="${area.slug}">
   <div class="topbar"><p>Open daily: 10:00 AM – 11:00 PM</p><div><a href="tel:+917795839777">77958 39777</a><span></span><a href="../index.html">RAHA999 · 10% OFF</a></div></div>
@@ -146,7 +157,7 @@ ${JSON.stringify(jsonLd, null, 2)}
           <h2>${area.own ? esc(area.own.heading) : `Spa near ${esc(area.name)}, Bengaluru.`}</h2>
 ${(area.own ? area.own.paragraphs : [area.intro, area.note]).map((p) => `          <p>${esc(p)}</p>`).join('\n')}
           <h3>Getting here from ${esc(area.name)}</h3>
-          <p>${esc(area.own ? area.own.route : area.route)}</p>
+          <p>${esc(area.own && area.own.route ? area.own.route : area.route)}</p>
 ${area.own && area.own.after ? area.own.after.map((p) => `          <p>${esc(p)}</p>\n`).join('') : ''}          <p class="area-pin-codes"><strong>${esc(area.name)} PIN code${plural}:</strong> ${esc(pins)}</p>
           <div class="location-actions">
             <a class="button button-dark" href="${esc(directions)}" target="_blank" rel="noopener">Get directions from ${esc(area.name)}</a>
@@ -161,6 +172,13 @@ ${area.own && area.own.after ? area.own.after.map((p) => `          <p>${esc(p)}
         <div>${area.suits.map((s) => `<a href="../treatments/${s.slug}.html">${esc(s.label)} <span>${esc(s.why)} ↗</span></a>`).join('')}<a href="../specialization.html">Full spa menu <span>All treatments ↗</span></a></div>
       </div>
     </section>
+    <section class="page-section area-menu">
+      <div class="page-section-heading"><p class="eyebrow dark">Spa menu</p><h2>Massages & prices.</h2></div>
+      <ul class="area-menu-grid">
+${homeMenu.map((t) => `        <li><a href="../treatments/${t.slug}.html"><img loading="lazy" src="../assets/img/${t.image}" alt="${esc(t.imageAlt)}"${imgPos(t) ? ` style="object-position: ${imgPos(t)}"` : ''}><div class="area-menu-info"><h3>${esc(t.name)}</h3>${t.price ? `<p class="area-menu-price"><span>Price</span>${esc(t.price)}</p>` : ''}</div></a></li>`).join('\n')}
+      </ul>
+      <p class="area-menu-more"><a class="button button-dark" href="../specialization.html">Full spa menu</a></p>
+    </section>
     <section class="page-section faq-section area-faq">
       <div class="page-section-heading"><p class="eyebrow dark">Good to know</p><h2>Questions from ${esc(area.name)} guests.</h2></div>
       <div class="faq-list">
@@ -174,7 +192,7 @@ ${related.map((other) => `        <a href="${other.slug}.html">Spa near ${esc(ot
         <a href="../venue.html">All locations →</a>
       </div>
     </section>
-    <section class="page-cta"><p class="eyebrow">One spa · Bilekahalli</p><h2>Ready to plan your Raha Spa visit?</h2><a class="button button-light" href="../direction.html">Contact Raha Spa</a></section>
+    <section class="page-cta"><p class="eyebrow">One spa · Bannerghatta Road, opposite IIMB Metro station</p><h2>Ready to plan your Raha Spa visit?</h2><a class="button button-light" href="../direction.html">Contact Raha Spa</a></section>
   </main>
   <footer class="page-footer"><div><a class="brand footer-brand" href="../index.html" aria-label="Raha Spa home"><img class="brand-logo" src="../assets/logo/raha-spa-logo-gold.png" alt="Raha Spa – Luxury Wellness Spa" width="660" height="220"></a><address>Above Vishal Mart, 3rd Floor, No. 448/388, SRK Towers,<br>Bannerghatta Road, Bilekahalli, Bengaluru 560076</address><a href="tel:+917795839777">77958 39777</a><a href="mailto:info@rahaspa.in">info@rahaspa.in</a></div><div><h2>Explore Raha</h2><a href="../attention.html">About the spa</a><a href="../profiles.html">Therapist profiles</a><a href="../specialization.html">Spa services</a><a href="../venue.html">All locations</a><a href="../direction.html">Contact us</a></div><div class="page-footer-bottom"><span>© 2026 Raha Spa Bengaluru</span><a href="../venue.html">All neighbourhood guides</a><a href="../index.html">Return to home</a></div></footer>
   <script src="../pages.js"></script>

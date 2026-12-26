@@ -28,7 +28,7 @@ function page(t) {
   const title = `${t.h1} | Raha Spa, Bannerghatta Road`;
   const priceText = t.price || "Call for today's rates";
   const durationText = t.duration || 'Ask us';
-  const description = `${t.h1} at Raha Spa, Bilekahalli near IIM Bangalore: ${t.summary}. Open daily 10 AM–11 PM. Call or WhatsApp 77958 39777.`;
+  const description = `${t.h1} at Raha Spa, Bannerghatta Road, opposite IIMB Metro station: ${t.summary}. Open daily 10 AM–11 PM. Call or WhatsApp 77958 39777.`;
   const keywords = keywordsFor();
   const quickAnswer = `${t.name} at Raha Spa is ${t.summary}.${t.price ? ` Prices start at ${t.price}${t.duration ? ` for ${t.duration}` : ''}.` : ''} The spa is at SRK Towers, Bannerghatta Road, Bilekahalli (near IIM Bangalore) in South Bengaluru, and is open daily from 10 AM to 11 PM.`;
   const waText = encodeURIComponent(`Hello Raha Spa, I would like to book ${t.name}.`);
@@ -138,7 +138,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <div><dt>Session length</dt><dd>${esc(durationText)}</dd></div>
       <div><dt>Starting price</dt><dd>${esc(priceText)}</dd></div>
       <div><dt>Pressure</dt><dd>${esc(t.pressure)}</dd></div>
-      <div><dt>Find us</dt><dd><a href="../venue.html">Bilekahalli, Bannerghatta Rd</a></dd></div>
+      <div><dt>Find us</dt><dd><a href="../venue.html">Bannerghatta Road, opposite IIMB Metro station</a></dd></div>
     </dl>
     <div class="tx-body">
       <p class="tx-quick"><strong>Quick answer.</strong> ${esc(quickAnswer)}</p>

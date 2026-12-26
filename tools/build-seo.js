@@ -41,8 +41,8 @@ const pages = [
   {
     file: 'attention.html',
     path: '/attention.html',
-    title: 'About Raha Spa | Luxury Wellness Spa in Bilekahalli, Bengaluru',
-    description: 'Discover Raha Spa Bengaluru: a calm wellness retreat on Bannerghatta Road, Bilekahalli, for thoughtful massage, private jacuzzi rituals and time to unwind.',
+    title: 'About Raha Spa | Luxury Wellness Spa in Bannerghatta Road, opposite IIMB Metro station',
+    description: 'Discover Raha Spa Bengaluru: a calm wellness retreat in Bannerghatta Road, opposite IIMB Metro station, for thoughtful massage, private jacuzzi rituals and time to unwind.',
     image: 'aromatherapy-candles-towels-spa.jpg',
     breadcrumb: 'About',
   },
@@ -50,7 +50,7 @@ const pages = [
     file: 'specialization.html',
     path: '/specialization.html',
     title: 'Massage & Spa Services in Bengaluru | Jacuzzi, Couples Spa | Raha Spa',
-    description: 'Swedish, deep tissue, aromatherapy and full body massage, foot reflexology, jacuzzi bath and couples spa at Raha Spa, Bilekahalli, Bengaluru. Call 77958 39777.',
+    description: 'Swedish, deep tissue, aromatherapy and full body massage, foot reflexology, jacuzzi bath and couples spa at Raha Spa, Bannerghatta Road, opposite IIMB Metro station, Bengaluru. Call 77958 39777.',
     image: 'thai-herbal-compress-massage-bengaluru.jpg',
     breadcrumb: 'Services',
   },
@@ -66,7 +66,7 @@ const pages = [
     file: 'direction.html',
     path: '/direction.html',
     title: 'Book a Spa Appointment in Bengaluru | Contact Raha Spa',
-    description: 'Book a massage or jacuzzi spa visit at Raha Spa, Bilekahalli, Bengaluru. Call or WhatsApp 77958 39777, or send an enquiry. Open daily 10 AM–11 PM.',
+    description: 'Book a massage or jacuzzi spa visit at Raha Spa, Bannerghatta Road, opposite IIMB Metro station, Bengaluru. Call or WhatsApp 77958 39777, or send an enquiry. Open daily 10 AM–11 PM.',
     image: 'jacuzzi-bubble-bath-spa-bengaluru.jpg',
     breadcrumb: 'Contact',
   },
@@ -74,7 +74,7 @@ const pages = [
     file: 'profiles.html',
     path: '/profiles.html',
     title: 'Therapist Profiles | Raha Spa Bengaluru',
-    description: 'Meet the therapists at Raha Spa Bengaluru, Bilekahalli. Contact us to confirm therapist and appointment availability for massage and spa treatments.',
+    description: 'Meet the therapists at Raha Spa Bengaluru, Bannerghatta Road, opposite IIMB Metro station. Contact us to confirm therapist and appointment availability for massage and spa treatments.',
     image: 'profiles-hero-jacuzzi.jpg',
     breadcrumb: 'Therapist Profiles',
   },
@@ -102,7 +102,7 @@ const spaNode = {
     `${SITE_URL}/assets/img/jacuzzi-bubble-bath-spa-bengaluru.jpg`,
     `${SITE_URL}/assets/img/thai-herbal-compress-massage-bengaluru.jpg`,
   ],
-  description: 'Luxury day spa in Bilekahalli, Bengaluru, near IIM Bangalore on Bannerghatta Road, offering massage, private jacuzzi, couples spa and foot rituals.',
+  description: 'Luxury day spa in Bannerghatta Road, opposite IIMB Metro station, Bengaluru, offering massage, private jacuzzi, couples spa and foot rituals.',
   telephone: SPA.telephone,
   email: SPA.email,
   priceRange: '₹₹',
@@ -297,7 +297,7 @@ const fmtTime = (t) => { const [h, m] = t.split(':').map(Number); return `${((h 
 const pageLabel = { '/': 'Home', '/specialization.html': 'Specialization (full treatment menu)', '/profiles.html': 'Profiles (our therapists)', '/attention.html': 'Attention (about Raha Spa)', '/venue.html': 'Venue (location and nearby areas)', '/direction.html': 'Direction (contact and directions)' };
 write('llms.txt', `# ${SPA.name}
 
-> Raha Spa is a luxury day spa on Bannerghatta Road in Bilekahalli, Bengaluru, near IIM Bangalore. It offers full body massage, Swedish, deep tissue, Thai and Balinese massage, four hands and couples massage, private jacuzzi, body scrubs and foot reflexology, with female therapists. Bookings are by phone or WhatsApp.
+> Raha Spa is a luxury day spa in Bannerghatta Road, opposite IIMB Metro station, Bengaluru. It offers full body massage, Swedish, deep tissue, Thai and Balinese massage, four hands and couples massage, private jacuzzi, body scrubs and foot reflexology, with female therapists. Bookings are by phone or WhatsApp.
 
 ## Business details
 
