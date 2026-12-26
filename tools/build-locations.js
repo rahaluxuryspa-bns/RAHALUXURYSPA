@@ -120,7 +120,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=20261213f">
-${area.own ? '  <link rel="stylesheet" href="../area-own-content.css">\n' : ''}</head>
+</head>
 <body class="content-page location-detail-page" data-area="${area.slug}">
   <div class="topbar"><p>Open daily: 10:00 AM – 11:00 PM</p><div><a href="tel:+917795839777">77958 39777</a><span></span><a href="../index.html">RAHA999 · 10% OFF</a></div></div>
   <header class="header">
@@ -143,11 +143,10 @@ ${area.own ? '  <link rel="stylesheet" href="../area-own-content.css">\n' : ''}<
       <div class="area-story">
         <div>
           <p class="eyebrow dark">Your neighbourhood guide</p>
-          <h2>Spa near ${esc(area.name)}, Bengaluru.</h2>
-          <p>${esc(area.intro)}</p>
-          <p>${esc(area.note)}</p>
+          <h2>${area.own ? esc(area.own.heading) : `Spa near ${esc(area.name)}, Bengaluru.`}</h2>
+${(area.own ? area.own.paragraphs : [area.intro, area.note]).map((p) => `          <p>${esc(p)}</p>`).join('\n')}
           <h3>Getting here from ${esc(area.name)}</h3>
-          <p>${esc(area.route)}</p>
+          <p>${esc(area.own ? area.own.route : area.route)}</p>
           <p class="area-pin-codes"><strong>${esc(area.name)} PIN code${plural}:</strong> ${esc(pins)}</p>
           <div class="location-actions">
             <a class="button button-dark" href="${esc(directions)}" target="_blank" rel="noopener">Get directions from ${esc(area.name)}</a>
@@ -162,13 +161,7 @@ ${area.own ? '  <link rel="stylesheet" href="../area-own-content.css">\n' : ''}<
         <div>${area.suits.map((s) => `<a href="../treatments/${s.slug}.html">${esc(s.label)} <span>${esc(s.why)} ↗</span></a>`).join('')}<a href="../specialization.html">Full spa menu <span>All treatments ↗</span></a></div>
       </div>
     </section>
-${area.own ? `    <section class="page-section area-own">
-      <div class="area-own-story">
-        <h2>${esc(area.own.heading)}</h2>
-${area.own.paragraphs.map((p) => `        <p>${esc(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('\n')}
-      </div>
-    </section>
-` : ''}    <section class="page-section faq-section area-faq">
+    <section class="page-section faq-section area-faq">
       <div class="page-section-heading"><p class="eyebrow dark">Good to know</p><h2>Questions from ${esc(area.name)} guests.</h2></div>
       <div class="faq-list">
 ${faqs.map(([q, a]) => `        <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
