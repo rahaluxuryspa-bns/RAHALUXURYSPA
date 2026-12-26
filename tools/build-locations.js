@@ -120,7 +120,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=20261213f">
-</head>
+${area.own ? '  <link rel="stylesheet" href="../area-own-content.css">\n' : ''}</head>
 <body class="content-page location-detail-page" data-area="${area.slug}">
   <div class="topbar"><p>Open daily: 10:00 AM – 11:00 PM</p><div><a href="tel:+917795839777">77958 39777</a><span></span><a href="../index.html">RAHA999 · 10% OFF</a></div></div>
   <header class="header">
@@ -162,7 +162,14 @@ ${JSON.stringify(jsonLd, null, 2)}
         <div>${area.suits.map((s) => `<a href="../treatments/${s.slug}.html">${esc(s.label)} <span>${esc(s.why)} ↗</span></a>`).join('')}<a href="../specialization.html">Full spa menu <span>All treatments ↗</span></a></div>
       </div>
     </section>
-    <section class="page-section faq-section area-faq">
+${area.own ? `    <section class="page-section area-own">
+      <div class="area-own-story">
+        <p class="eyebrow dark">Welcome to Raha Spa</p>
+        <h2>${esc(area.own.heading)}</h2>
+${area.own.paragraphs.map((p) => `        <p>${esc(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('\n')}
+      </div>
+    </section>
+` : ''}    <section class="page-section faq-section area-faq">
       <div class="page-section-heading"><p class="eyebrow dark">Good to know</p><h2>Questions from ${esc(area.name)} guests.</h2></div>
       <div class="faq-list">
 ${faqs.map(([q, a]) => `        <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
