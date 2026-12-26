@@ -32,14 +32,17 @@ function page(area) {
     .filter((other) => other.slug !== area.slug && other.group === area.group)
     .slice(0, 6);
 
+  const isLocal = area.km === 'right here' || area.km === 'on the same road';
   const faqs = [
-    [`How far is Raha Spa from ${area.name}?`, area.km === 'right here' || area.km === 'on the same road'
+    [`How far is Raha Spa from ${area.name}?`, isLocal
       ? `Raha Spa is ${area.km}: SRK Towers, above Vishal Mart, Bilekahalli. Nearby landmarks include ${area.landmarks}.`
       : `Raha Spa in Bilekahalli is ${area.km} by road from ${area.name}. Along the way you will pass ${area.landmarks}.`],
-    [`What is the best route from ${area.name}?`, area.route],
+    // The route is already shown under "Getting here", so this answers the next thing a guest asks instead of repeating it.
+    [`Should I book before coming from ${area.name}?`, isLocal
+      ? `We suggest a quick call to 77958 39777 before you come, even from close by, so a room and therapist are ready when you arrive. Raha Spa is open every day, 10 AM to 11 PM.`
+      : `We suggest calling 77958 39777 before you set out from ${area.name}, so a room and therapist are ready when you arrive and the trip is not wasted. Raha Spa is open every day, 10 AM to 11 PM.`],
     [`Which treatment suits guests from ${area.name}?`, `For guests coming from ${area.name}, we suggest ${area.suits.map((s) => `${s.label}, ${s.why}`).join('; or ')}.`],
   ];
-  const isLocal = area.km === 'right here' || area.km === 'on the same road';
 
   const jsonLd = {
     '@context': 'https://schema.org',
