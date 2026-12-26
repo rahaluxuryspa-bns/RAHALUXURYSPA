@@ -135,7 +135,7 @@ ${area.own ? '  <link rel="stylesheet" href="../area-own-content.css">\n' : ''}<
       <div class="page-hero-copy">
         <p class="eyebrow">${esc(groupLabel[area.group] || area.group)} · Raha Spa Bengaluru</p>
         <h1>A spa near ${esc(area.name)}.</h1>
-        <p>${isLocal ? `Raha Spa is ${esc(area.km)}, close to ${esc(area.landmarks)}.` : `Raha Spa is ${esc(area.km)} from ${esc(area.name)}, via ${esc(area.landmarks)}.`}</p>
+        <p>${isLocal ? `Raha Spa is ${esc(area.km)}, ${area.km === 'right here' ? 'above Vishal Mart, ' : ''}close to ${esc(area.landmarks)}.` : `Raha Spa is ${esc(area.km)} from ${esc(area.name)}, via ${esc(area.landmarks)}.`}</p>
       </div>
     </section>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">›</span><a href="../venue.html">Locations</a><span aria-hidden="true">›</span><span aria-current="page">Spa near ${esc(area.name)}</span></nav>
@@ -164,7 +164,6 @@ ${area.own ? '  <link rel="stylesheet" href="../area-own-content.css">\n' : ''}<
     </section>
 ${area.own ? `    <section class="page-section area-own">
       <div class="area-own-story">
-        <p class="eyebrow dark">Welcome to Raha Spa</p>
         <h2>${esc(area.own.heading)}</h2>
 ${area.own.paragraphs.map((p) => `        <p>${esc(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('\n')}
       </div>
