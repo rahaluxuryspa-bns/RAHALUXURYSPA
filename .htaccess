@@ -1,0 +1,5 @@
+# Old page addresses moved permanently to the renamed pages
+Redirect 301 /about.html    /attention.html
+Redirect 301 /contact.html  /direction.html
+Redirect 301 /location.html /venue.html
+Redirect 301 /services.html /specialization.html
